@@ -26,6 +26,7 @@ export default defineConfig({
         tabCleaner: resolve(import.meta.dirname, 'tab-cleaner.html'),
         fablePromptRedirect: resolve(import.meta.dirname, 'fable-prompt.html'),
         privacy: resolve(import.meta.dirname, 'privacy.html'),
+        workWithMe: resolve(import.meta.dirname, 'work-with-me.html'),
         unsubscribe: resolve(import.meta.dirname, 'unsubscribe.html'),
         notFound: resolve(import.meta.dirname, '404.html'),
         ...Object.fromEntries(
