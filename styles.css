@@ -1034,4 +1034,4 @@ footer .masthead{font-size:.72rem}
 @media print{@page{size:A4;margin:16mm}#lp-analytics-consent,.site-header,.skip-link,.fable-back,.no-print,footer{display:none!important}body{background:#fff}.legal-page.guide-page{padding:0;min-height:0;max-width:none}.guide-page h1{font-size:2.2rem;margin:0 0 1rem}.guide-page h2{font-size:1.4rem;margin:1.4rem 0 .4rem;break-after:avoid}.guide-page .guide-step{break-inside:auto}.guide-page p,.guide-page li{font-size:11pt;line-height:1.5}}
 .guide-page .guide-shot{margin:1rem 0 0;max-width:100%}.guide-page .guide-shot img{display:block;width:100%;height:auto;border:1px solid #d9d4ca;border-radius:6px}.guide-page .guide-shot-box{width:100%;aspect-ratio:16/9;background:#e6e3dd;border:1px solid #d9d4ca;border-radius:6px}.guide-page figcaption{margin-top:.4rem;font-size:.9rem;color:var(--muted)}
 @media print{.guide-page .guide-shot{break-inside:avoid;max-width:95mm}.guide-page figcaption{font-size:9pt}}
-.guide-page .guide-shot img[src$="shot-4.jpg"]{width:auto;max-width:min(100%,670px)}
+.guide-page .guide-shot img[src$="shot-4.jpg"],.guide-page .guide-shot img[src$="shot-5.jpg"]{width:auto;max-width:min(100%,670px)}
