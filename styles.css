@@ -1028,3 +1028,7 @@ footer .masthead{font-size:.72rem}
 
 /* Slop pass 2026-10-24: separate the two hero paragraphs. */
 .hero-proof-line{margin-top:1rem}
+
+/* LP-07 guide page: /claude-and-muse */
+.guide-page .guide-lead{font-size:1.15rem;color:var(--ink)}.guide-page li{line-height:1.75;color:var(--muted)}.guide-page ul,.guide-page ol{padding-left:1.2rem;display:grid;gap:.6rem}.guide-page .guide-step{margin-top:1.4rem;padding-left:1rem;border-left:3px solid #684ba5}.guide-page .guide-step p{margin:0}.guide-page .guide-download{margin-top:2.5rem}
+@media print{@page{size:A4;margin:16mm}#lp-analytics-consent,.site-header,.skip-link,.fable-back,.no-print,footer{display:none!important}body{background:#fff}.legal-page.guide-page{padding:0;min-height:0;max-width:none}.guide-page h1{font-size:2.2rem;margin:0 0 1rem}.guide-page h2{font-size:1.4rem;margin:1.4rem 0 .4rem;break-after:avoid}.guide-page .guide-step{break-inside:avoid}.guide-page p,.guide-page li{font-size:11pt;line-height:1.5}}

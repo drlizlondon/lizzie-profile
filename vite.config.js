@@ -25,6 +25,7 @@ export default defineConfig({
         bettyPrompt: resolve(import.meta.dirname, 'betty-prompt.html'),
         tabCleaner: resolve(import.meta.dirname, 'tab-cleaner.html'),
         fablePromptRedirect: resolve(import.meta.dirname, 'fable-prompt.html'),
+        claudeAndMuse: resolve(import.meta.dirname, 'claude-and-muse.html'),
         privacy: resolve(import.meta.dirname, 'privacy.html'),
         unsubscribe: resolve(import.meta.dirname, 'unsubscribe.html'),
         notFound: resolve(import.meta.dirname, '404.html'),
