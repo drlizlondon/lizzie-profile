@@ -1,0 +1,7 @@
+.blog-page figure{margin:2rem 0}
+.blog-page figure img{display:block;width:100%;height:auto;border-radius:.5rem}
+.blog-page .legal-updated{margin:0 0 1.5rem}
+.blog-list{list-style:none;margin:0;padding:0}
+.blog-list li{padding:1rem 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline}
+.blog-list a{font-family:var(--serif);font-size:1.8rem;border-bottom:1px solid #9b7dcc}
+.blog-list time{color:var(--muted);font-size:.9rem}
