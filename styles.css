@@ -1035,3 +1035,39 @@ footer .masthead{font-size:.72rem}
 .guide-page .guide-shot{margin:1rem 0 0;max-width:100%}.guide-page .guide-shot img{display:block;width:100%;height:auto;border:1px solid #d9d4ca;border-radius:6px}.guide-page .guide-shot-box{width:100%;aspect-ratio:16/9;background:#e6e3dd;border:1px solid #d9d4ca;border-radius:6px}.guide-page figcaption{margin-top:.4rem;font-size:.9rem;color:var(--muted)}
 @media print{.guide-page .guide-shot{break-inside:avoid;max-width:95mm}.guide-page figcaption{font-size:9pt}}
 .guide-page .guide-shot img[src$="shot-1.jpg"],.guide-page .guide-shot img[src$="shot-2.jpg"],.guide-page .guide-shot img[src$="shot-4.jpg"],.guide-page .guide-shot img[src$="shot-5.jpg"]{width:auto;max-width:min(100%,670px)}
+
+/* LP-09: Category field on the contact form (matches the other inputs). */
+.contact-form select{width:100%;min-height:48px;padding:.8rem 2.75rem .8rem 1rem;border:1px solid #88818d;border-radius:8px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%23151515' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;color:var(--ink);font:400 1rem/1.5 var(--sans);letter-spacing:0;text-transform:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+.contact-form select:invalid{color:var(--muted)}
+.contact-form select option{color:var(--ink)}
+.contact-form select:focus{outline:3px solid rgba(104,75,165,.23);outline-offset:2px;border-color:#684ba5}
+.contact-form .contact-category{margin-top:1rem}
+
+/* LP-09: case studies on phones (up to 600px). Stacks every row, frees the fixed-height carousel
+   so nothing is squashed, and gives the screenshot the full content width. Last block wins.
+   Desktop and tablet layouts are untouched. */
+@media(max-width:600px){
+  .projects-section{height:auto;min-height:0;overflow:visible;padding-top:5rem;padding-bottom:3rem}
+  .projects-section .section-heading{margin-bottom:1.5rem}
+  .projects-section .section-heading .eyebrow{margin:0 0 .6rem;font-size:.7rem}
+  .projects-section .section-heading h2{max-width:none;font-size:clamp(1.9rem,8.5vw,2.3rem);line-height:1.12;letter-spacing:0}
+  .projects-section .section-heading>p{margin:1rem 0 0;font-size:1rem;line-height:1.5}
+  .project-carousel{display:block;height:auto;min-height:0}
+  .project-carousel-viewport,.project-carousel-track{height:auto;min-height:0}
+  .carousel-slide:not(.carousel-final-slide){display:flex;flex-direction:column;gap:1.25rem;height:auto;min-height:0;overflow:visible;padding:0}
+  .carousel-project-copy{display:block;height:auto;min-height:0}
+  .carousel-project-copy h3{margin:.25rem 0 .75rem;font-size:clamp(2.2rem,10vw,2.6rem);line-height:1}
+  .project-reasoning{display:block;height:auto;max-width:none}
+  .project-reasoning div{display:block;height:auto;min-height:0;padding:.9rem 0;overflow:visible}
+  .project-reasoning dt{margin:0 0 .35rem;font-size:.7rem;line-height:1.3;letter-spacing:.11em;white-space:nowrap}
+  .project-reasoning dd{font-size:1rem;line-height:1.5}
+  .project-actions{min-height:44px;margin-top:.5rem}
+  .project-actions .project-case-link{min-height:44px;font-size:.8rem}
+  .carousel-product-stage{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:1600/1041;margin:0}
+  .carousel-visual-frame.screen{width:calc(100% - 1rem);height:calc(100% - 1rem)}
+  .carousel-visual-frame.phone{max-width:none;width:calc(100% - 1rem);height:calc(100% - 1rem);aspect-ratio:auto}
+  .carousel-visual-frame.abstract{width:calc(100% - 1rem);height:calc(100% - 1rem)}
+  .carousel-visual-frame.screen img{object-fit:cover;object-position:top center}
+  .carousel-final-slide{min-height:18rem}
+  .carousel-footer{margin-top:1rem}
+}

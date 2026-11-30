@@ -6,6 +6,12 @@ const status = document.querySelector('[data-contact-status]');
 if (form instanceof HTMLFormElement && status instanceof HTMLElement) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const category = form.elements.namedItem('category');
+    if (category instanceof HTMLSelectElement && !category.value) {
+      status.textContent = 'Please choose a category.';
+      category.focus();
+      return;
+    }
     if (!form.reportValidity()) return;
     const button = form.querySelector('button[type="submit"]');
     if (button instanceof HTMLButtonElement) button.disabled = true;
