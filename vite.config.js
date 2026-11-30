@@ -5,8 +5,6 @@ import { homeContentPlugin } from './scripts/vite-home-content-plugin.js';
 const projectPages = [
   'bumpnotes',
   'aurelle',
-  'result-doctor',
-  'mission-control',
   'common-ground',
   'big-picture-planner',
   'mybishbash',

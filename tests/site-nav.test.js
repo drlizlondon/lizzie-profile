@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 const PAGES = [
   'index.html', 'blog.html', 'blog/ai-powered-freedom.html', 'privacy.html', 'claude-and-muse.html',
   'resources.html', 'watch-ai.html', 'betty-prompt.html', 'build-a-business.html', 'build-a-website.html', 'tab-cleaner.html',
-  'projects/bumpnotes.html', 'projects/aurelle.html', 'projects/result-doctor.html', 'projects/mission-control.html',
+  'projects/bumpnotes.html', 'projects/aurelle.html',
   'projects/common-ground.html', 'projects/big-picture-planner.html', 'projects/mybishbash.html',
 ];
 const LABELS = ['Home', 'About', 'Projects', 'Blog', 'Free Resources', 'Contact'];

@@ -7,7 +7,9 @@
     { "source": "/fable-prompt", "destination": "/betty-prompt", "permanent": true },
     { "source": "/safaritabcleaner", "destination": "/tab-cleaner", "permanent": true },
     { "source": "/safaritabcleaner.html", "destination": "/tab-cleaner", "permanent": true },
-    { "source": "/admin", "destination": "/?edit", "permanent": false }
+    { "source": "/admin", "destination": "/?edit", "permanent": false },
+    { "source": "/projects/mission-control", "destination": "/#projects", "permanent": false },
+    { "source": "/projects/result-doctor", "destination": "/#projects", "permanent": false }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [

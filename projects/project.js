@@ -2,8 +2,6 @@
 const projects = {
   bumpnotes: ['BumpNotes', 'Helping women capture what matters and communicate it clearly throughout pregnancy.', ''],
   aurelle: ['Aurelle', 'Learning by doing, not just reading.', ''],
-  'result-doctor': ['Result Doctor', 'Clearer results. More confident decisions.', ''],
-  'mission-control': ['Mission Control', 'Complex systems made easier to understand.', 'Verified project details and visuals will be added here.'],
   'common-ground': ['Common Ground', 'Better questions. Stronger connections.', ''],
   'big-picture-planner': ['Big Picture Planner', 'Weekly planning that helps you focus on what actually matters.', ''],
   mybishbash: ['myBishBash', 'Helping you use your phone intentionally, so it supports the life you actually want.', ''],

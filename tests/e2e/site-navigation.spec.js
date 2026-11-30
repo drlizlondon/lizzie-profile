@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 /* LP-10 / LP-11 gate (LP-11 adds the seven case-study pages): one header and menu on every page, Blog in the menu, 44px tap targets,
    a focus loop inside the open menu, and a footer that stacks on phones. */
 
-const CASE_STUDIES = ['bumpnotes', 'aurelle', 'result-doctor', 'mission-control', 'common-ground', 'big-picture-planner', 'mybishbash']
+const CASE_STUDIES = ['bumpnotes', 'aurelle', 'common-ground', 'big-picture-planner', 'mybishbash']
   .map((name) => `/projects/${name}.html`);
 const PAGES = ['/', '/blog.html', '/privacy.html', ...CASE_STUDIES];
 const SIZES = [
