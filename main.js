@@ -118,6 +118,17 @@ const setMenu = (open, { restoreFocus = false, immediate = false } = {}) => {
     lockMenuBackground();
     document.body.classList.add('menu-open');
     if (navScrim instanceof HTMLElement) navScrim.tabIndex = 0;
+    // The sheet is visibility:hidden for its first frame or two, and a hidden link cannot take focus,
+    // so retry on the next few frames until the first link has it.
+    const firstLink = nav?.querySelector('a');
+    let attempts = 0;
+    const focusFirstLink = () => {
+      if (!menuOpen || !(firstLink instanceof HTMLElement)) return;
+      firstLink.focus({ preventScroll: true });
+      attempts += 1;
+      if (document.activeElement !== firstLink && attempts < 12) requestAnimationFrame(focusFirstLink);
+    };
+    requestAnimationFrame(focusFirstLink);
     return;
   }
 
@@ -278,6 +289,20 @@ nav?.addEventListener('click', (event) => {
 });
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menuOpen) setMenu(false, { restoreFocus: true });
+  if (event.key === 'Tab' && menuOpen && nav && navToggle instanceof HTMLElement) {
+    // Keep focus in the open menu: the Menu (close) button, then the links, then round again.
+    const loop = /** @type {HTMLElement[]} */ ([navToggle, ...nav.querySelectorAll('a')].filter((element) => element instanceof HTMLElement));
+    const first = loop[0];
+    const last = loop[loop.length - 1];
+    const current = document.activeElement;
+    if (event.shiftKey && (current === first || !(current instanceof HTMLElement) || !loop.includes(current))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (current === last || !(current instanceof HTMLElement) || !loop.includes(current))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 });
 mobileMenuQuery.addEventListener('change', (event) => {
   if (!event.matches) setMenu(false, { immediate: true });

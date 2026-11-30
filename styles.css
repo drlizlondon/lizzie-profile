@@ -1071,3 +1071,17 @@ footer .masthead{font-size:.72rem}
   .carousel-final-slide{min-height:18rem}
   .carousel-footer{margin-top:1rem}
 }
+
+/* LP-10: phone and tablet menu tap targets, and a stacked footer on phones.
+   Menu links are at least 44px tall (padding, not bigger type). The sheet grows with
+   its links instead of clipping them. Desktop navigation and footer are untouched. */
+@media(max-width:820px){
+  .site-nav{height:auto;max-height:100svh;overflow-y:auto;gap:.25rem}
+  .site-nav a{display:flex;align-items:center;min-height:44px;padding:.5rem 0}
+  .site-nav a::after{bottom:.4rem}
+}
+@media(max-width:599px){
+  footer{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.9rem}
+  footer nav{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:.6rem}
+  footer nav a,footer .masthead{white-space:nowrap}
+}
