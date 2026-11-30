@@ -148,6 +148,7 @@
           </div>
           <form class="contact-form" action="/api/contact" method="post" data-contact-form>
             <div class="contact-fields"><label>Name<input name="name" autocomplete="name" maxlength="100" required /></label><label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required /></label></div>
+            <label class="contact-category">Category<select name="category" required><option value="" disabled selected>Choose one</option><option value="Automate my business">Automate my business</option><option value="Health tech / healthcare">Health tech / healthcare</option><option value="Content creation with AI">Content creation with AI</option><option value="Other">Other</option></select></label>
             <label>What can I help with?<span class="field-hint">[[home:contact.helper]]</span><textarea name="message" rows="5" minlength="20" maxlength="3000" required></textarea></label>
             <label class="contact-honeypot" aria-hidden="true">Company website<input name="website" autocomplete="off" tabindex="-1" /></label>
             <button class="contact-link" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
