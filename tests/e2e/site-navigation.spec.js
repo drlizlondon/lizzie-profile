@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
 
-/* LP-10 gate: one header and menu on every page, Blog in the menu, 44px tap targets,
+/* LP-10 / LP-11 gate (LP-11 adds the seven case-study pages): one header and menu on every page, Blog in the menu, 44px tap targets,
    a focus loop inside the open menu, and a footer that stacks on phones. */
 
-const PAGES = ['/', '/blog.html', '/privacy.html'];
+const CASE_STUDIES = ['bumpnotes', 'aurelle', 'result-doctor', 'mission-control', 'common-ground', 'big-picture-planner', 'mybishbash']
+  .map((name) => `/projects/${name}.html`);
+const PAGES = ['/', '/blog.html', '/privacy.html', ...CASE_STUDIES];
 const SIZES = [
   { width: 390, height: 844 },
   { width: 768, height: 1024 },
@@ -71,10 +73,23 @@ for (const size of SIZES) {
   });
 }
 
+test.describe('case studies on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  for (const path of CASE_STUDIES) {
+    test(`${path}: no sideways scroll, Contact reaches the homepage contact section`, async ({ page }) => {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+      await page.locator('.nav-toggle').click();
+      await page.locator('#site-nav a', { hasText: 'Contact' }).click();
+      await expect(page).toHaveURL(/\/#contact$/);
+    });
+  }
+});
+
 test.describe('footer on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  for (const path of PAGES) {
+  for (const path of PAGES.filter((p) => !CASE_STUDIES.includes(p))) {
     test(`${path}: footer stacks, labels do not wrap, no sideways scroll`, async ({ page }) => {
       await page.goto(path);
       const result = await page.evaluate(() => {

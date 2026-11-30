@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-/* LP-10: every page that has a site header carries the same menu (same classes, same links in the
+/* LP-10 / LP-11: every page that has a site header carries the same menu (same classes, same links in the
    same order, Blog included), so the shared menu script works everywhere. */
 const PAGES = [
   'index.html', 'blog.html', 'blog/ai-powered-freedom.html', 'privacy.html', 'claude-and-muse.html',
   'resources.html', 'watch-ai.html', 'betty-prompt.html', 'build-a-business.html', 'build-a-website.html', 'tab-cleaner.html',
+  'projects/bumpnotes.html', 'projects/aurelle.html', 'projects/result-doctor.html', 'projects/mission-control.html',
+  'projects/common-ground.html', 'projects/big-picture-planner.html', 'projects/mybishbash.html',
 ];
 const LABELS = ['Home', 'About', 'Projects', 'Blog', 'Free Resources', 'Contact'];
 
@@ -36,4 +38,11 @@ test('blog index marks Blog as the current page', async () => {
 
 test('mutation: a header with only the brand link fails the shape check', () => {
   assert.throws(() => navShape('<header class="site-header" data-header><a class="masthead" href="/">Dr Lizzie Soyode</a></header>'));
+});
+
+test('privacy and claude-and-muse footers carry Blog right after Home', async () => {
+  for (const page of ['privacy.html', 'claude-and-muse.html', ...PAGES.filter((p) => p.startsWith('projects/'))]) {
+    const html = await readFile(new URL(`../${page}`, import.meta.url), 'utf8');
+    assert.match(html, /<footer[^>]*>.*<nav aria-label="Footer"><a href="\/">Home<\/a><a href="\/blog">Blog<\/a>/, page);
+  }
 });
