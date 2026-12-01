@@ -17,9 +17,9 @@ const viteConfig = await readFile(new URL('../vite.config.js', import.meta.url),
 test('Watch AI is the third featured resource with copy first and download second', () => {
   const watch = featuredResources()[2];
   assert.equal(watch.title, 'Watch Videos with AI');
-  assert.equal(watch.description, 'Paste a public Instagram, TikTok, YouTube or X video into Codex. Watch AI will watch it, transcribe it and explain what matters.');
+  assert.equal(watch.description, 'Paste a public Instagram, TikTok, YouTube or X video into Codex or Claude Code. Watch AI will watch it, transcribe it and explain what matters.');
   assert.deepEqual(watch.facts, [
-    'Free to use. Requires Codex. No separate subscription or per-video charge.',
+    'Free to use. Works in Codex or Claude Code. No separate subscription or per-video charge.',
     'Works best with videos under 20 minutes.',
   ]);
   assert.equal(watch.href, '/watch-ai.html');
@@ -32,8 +32,9 @@ test('Watch AI is the third featured resource with copy first and download secon
 test('the dedicated page is complete, accessible and keeps copy as the primary action', () => {
   assert.equal((page.match(/<h1/g) ?? []).length, 1);
   assert.match(page, /<h1 id="watch-title">Watch Videos with AI<\/h1>/);
-  assert.match(page, /Paste a public Instagram, TikTok, YouTube or X video into Codex\./);
-  assert.match(page, /Free to use\. Requires Codex\. No separate subscription or per-video charge\./);
+  assert.match(page, /Paste a public Instagram, TikTok, YouTube or X video into Codex or Claude Code\./);
+  assert.match(page, /Free to use\. Works in Codex or Claude Code\. No separate subscription or per-video charge\./);
+  assert.match(page, /Needs Codex or Claude Code on your computer\. The ChatGPT, Claude and Gemini chat apps can't run it, because they can't install programs\./);
   assert.match(page, /Works best with videos under 20 minutes\./);
   assert.match(page, /<a class="skip-link" href="#main">/);
   assert.match(page, /data-watch-copy-status/);
@@ -45,9 +46,9 @@ test('the dedicated page is complete, accessible and keeps copy as the primary a
 
   [
     'Copy the setup prompt.',
-    'Paste it into Codex.',
+    'Paste it into Codex or Claude Code.',
     'Approve any requested installation.',
-    'Wait until Codex confirms “$watch is ready”.',
+    'Wait until it confirms “Watch AI is ready”.',
     'Paste a public video link using the command below.',
   ].reduce((previous, step) => {
     const position = page.indexOf(step);
@@ -55,7 +56,8 @@ test('the dedicated page is complete, accessible and keeps copy as the primary a
     return position;
   }, -1);
 
-  assert.match(page, /\$watch &lt;video URL&gt;/);
+  assert.match(page, /In Codex: <code>\$watch &lt;video URL&gt;<\/code>/);
+  assert.match(page, /In Claude Code: <code>\/watch &lt;video URL&gt;<\/code>/);
   ['Instagram', 'TikTok', 'YouTube', 'X'].forEach((site) => assert.match(page, new RegExp(`<li>${site}<\\/li>`)));
   ['Is it free?', 'Does it install anything?', 'What video lengths are supported?', 'Does my video leave my computer?']
     .forEach((question) => assert.match(page, new RegExp(`<summary>${question.replace(/[?]/g, '\\?')}<\\/summary>`)));
@@ -72,8 +74,10 @@ test('the setup prompt is visible, portable and copies exactly', async () => {
   const expected = buildWatchSetupPrompt('https://watch.example/custom/path');
   assert.match(expected, /https:\/\/watch\.example\/downloads\/watch\.zip/);
   assert.match(expected, /ask for my approval/i);
-  assert.match(expected, /"\$watch is ready"/);
-  assert.match(expected, /\$watch <video URL>/);
+  assert.match(expected, /"Watch AI is ready"/);
+  assert.match(expected, /~\/\.codex\/skills\/watch/);
+  assert.match(expected, /~\/\.claude\/skills\/watch/);
+  assert.match(expected, /\$watch <video URL> in Codex, or \/watch <video URL> in Claude Code/);
   assert.match(pageScript, /buildWatchSetupPrompt\(origin\)/);
   assert.match(resourceScript, /copyWatchSetupPrompt/);
 
@@ -170,4 +174,25 @@ test('the ZIP exactly matches the public watch source package', async () => {
     const actual = execFileSync('unzip', ['-p', zipPath, file.archivePath]);
     assert.deepEqual(actual, expected, `${file.archivePath} should match its source`);
   }
+});
+
+test('Watch AI is presented as working in Codex or Claude Code, never Codex alone', () => {
+  const watch = featuredResources()[2];
+  assert.match(watch.description, /Codex or Claude Code/);
+  assert.match(watch.facts?.[0] ?? '', /Codex or Claude Code/);
+  assert.match(page, /Codex or Claude Code/);
+  assert.doesNotMatch(page, /Requires Codex/);
+  assert.doesNotMatch(buildWatchSetupPrompt('https://watch.example'), /user-level Codex skill/);
+});
+
+test('the skill answers to /watch and no longer claims $watch is the ready line', () => {
+  assert.match(skill, /\/watch/);
+  assert.doesNotMatch(skill, /\$watch is ready/);
+  assert.match(skill, /Say exactly `Watch AI is ready`/);
+});
+
+test('the unzipped SKILL.md equals the folder SKILL.md', () => {
+  const zipPath = new URL('../public/downloads/watch.zip', import.meta.url).pathname;
+  const zipped = execFileSync('unzip', ['-p', zipPath, 'watch/SKILL.md'], { encoding: 'utf8' });
+  assert.equal(zipped, skill);
 });

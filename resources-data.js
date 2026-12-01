@@ -42,11 +42,11 @@ export const freeResources = Object.freeze([
   Object.freeze({
     title: 'Watch Videos with AI',
     category: 'AI Skill',
-    description: 'Paste a public Instagram, TikTok, YouTube or X video into Codex. Watch AI will watch it, transcribe it and explain what matters.',
+    description: 'Paste a public Instagram, TikTok, YouTube or X video into Codex or Claude Code. Watch AI will watch it, transcribe it and explain what matters.',
     cta: 'Copy setup prompt',
     href: '/watch-ai.html',
     facts: Object.freeze([
-      'Free to use. Requires Codex. No separate subscription or per-video charge.',
+      'Free to use. Works in Codex or Claude Code. No separate subscription or per-video charge.',
       'Works best with videos under 20 minutes.',
     ]),
     actions: Object.freeze([

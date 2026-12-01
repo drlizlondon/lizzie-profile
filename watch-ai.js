@@ -18,7 +18,7 @@ copyButton?.addEventListener('click', async () => {
   }
 
   if (label) label.textContent = 'Copied';
-  if (status) status.textContent = 'The setup prompt has been copied. Paste it into Codex.';
+  if (status) status.textContent = 'The setup prompt has been copied. Paste it into Codex or Claude Code.';
   window.setTimeout(() => {
     if (label) label.textContent = 'Copy setup prompt';
     if (status) status.textContent = '';

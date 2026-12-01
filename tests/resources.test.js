@@ -24,7 +24,7 @@ const expectedResources = [
   {
     category: 'AI Skill',
     title: 'Watch Videos with AI',
-    description: 'Paste a public Instagram, TikTok, YouTube or X video into Codex. Watch AI will watch it, transcribe it and explain what matters.',
+    description: 'Paste a public Instagram, TikTok, YouTube or X video into Codex or Claude Code. Watch AI will watch it, transcribe it and explain what matters.',
     cta: 'Copy setup prompt',
     href: '/watch-ai.html',
   },

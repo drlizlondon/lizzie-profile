@@ -15,7 +15,7 @@ const handleWatchCopy = async (status, button) => {
   }
 
   if (label) label.textContent = 'Copied';
-  status.textContent = 'The setup prompt has been copied. Paste it into Codex.';
+  status.textContent = 'The setup prompt has been copied. Paste it into Codex or Claude Code.';
   window.setTimeout(() => {
     if (label) label.textContent = 'Copy setup prompt';
     status.textContent = '';

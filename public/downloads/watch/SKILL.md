@@ -1,6 +1,6 @@
 ---
 name: watch
-description: Watch and discuss public Instagram, TikTok, YouTube, or X videos and local video files by inspecting representative frames and a transcript. Use when a user invokes $watch, shares a video link, or asks Codex to watch, analyse, summarise, verify, or explain a video.
+description: Watch and discuss public Instagram, TikTok, YouTube, or X videos and local video files by inspecting representative frames and a transcript. Use when a user invokes $watch (Codex) or /watch (Claude Code), shares a video link, or asks you to watch, analyse, summarise, verify, or explain a video.
 ---
 
 # Watch a video
@@ -9,7 +9,7 @@ Turn a video into visual evidence and a transcript, then explain what it contain
 
 ## Accept the video
 
-- Treat `$watch <video URL>` and equivalent requests as URL mode.
+- Treat `$watch <video URL>` (Codex), `/watch <video URL>` (Claude Code) and equivalent requests as URL mode.
 - Accept explicit local video paths by skipping the download step.
 - Process multiple videos separately so their files and evidence never become mixed.
 - Do not bypass a private account, paywall, platform restriction, or access control.
@@ -46,7 +46,7 @@ Use this section when installing the skill or when a required component is missi
    ```
 
 6. Run `python3 scripts/watch_setup.py` again, followed by `python3 scripts/watch_smoke_test.py`.
-7. Say exactly `$watch is ready` only when both checks pass. If this Codex environment cannot install software or reach the download source, explain the smallest next step without claiming success.
+7. Say exactly `Watch AI is ready` only when both checks pass. If this environment cannot install software or reach the download source, explain the smallest next step without claiming success.
 
 ## Check length before downloading
 
@@ -100,7 +100,7 @@ Offer these choices:
 - `Analyse part of it instead`
 - `Cancel`
 
-Use structured choice controls when the current Codex surface provides them. Otherwise present the same labels as a short list and wait for the user. These are confirmations, not errors.
+Use structured choice controls when your interface provides them. Otherwise present the same labels as a short list and wait for the user. These are confirmations, not errors.
 
 - Continue only after `Watch it` or `Yes, watch everything`.
 - On `Cancel`, stop before the full download and say: `No problem — I haven't downloaded the full video.`
@@ -115,6 +115,8 @@ If the user chooses `Analyse part of it instead`, do not process the whole video
 > `$watch <url> first 20 minutes`
 >
 > `$watch <url> from 18:00 to 32:00`
+>
+> In Claude Code, type /watch instead of $watch.
 >
 > For now, I can watch the whole video or cancel.
 

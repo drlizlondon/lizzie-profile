@@ -10,11 +10,10 @@ export const buildWatchSetupPrompt = (origin) => {
   const skillUrl = new URL(WATCH_SKILL_PATH, origin).href;
 
   return `Please install Watch AI for me from ${skillUrl}.
-Inspect it first. Add it as my user-level Codex skill named watch and set up everything it needs.
-Before changing anything, explain it simply and ask for my approval. Do not overwrite an existing $watch skill.
-Complete the setup and run the included check. Only when it passes, tell me exactly: "$watch is ready".
-Then show me how to use:
-$watch <video URL>
+Inspect it first. Add it as my user-level skill named watch: in Codex that is ~/.codex/skills/watch, in Claude Code it is ~/.claude/skills/watch. Set up everything it needs.
+Before changing anything, explain it simply and ask for my approval. Do not overwrite an existing watch skill.
+Complete the setup and run the included check. Only when it passes, tell me exactly: "Watch AI is ready".
+Then show me how to use it: $watch <video URL> in Codex, or /watch <video URL> in Claude Code.
 If setup cannot be completed here, explain the smallest next step.`;
 };
 
