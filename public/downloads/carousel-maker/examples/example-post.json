@@ -1,0 +1,18 @@
+{
+  "brand": {
+    "name": "Carousel Maker example",
+    "handle": "",
+    "background": "#F7F3EC",
+    "text": "#1F1F24",
+    "accent": "#1F6F5C"
+  },
+  "photo": "",
+  "slides": [
+    { "kicker": "Example", "headline": "This is an example carousel.", "body": "" },
+    { "kicker": "Step 1", "headline": "Tell your AI about you.", "body": "Your page, who you talk to, and the one idea for this post." },
+    { "kicker": "Step 2", "headline": "Agree the words first.", "body": "Read them as plain text. Change anything. Say yes when they are right." },
+    { "kicker": "Step 3", "headline": "Then get the slides.", "body": "Your AI makes the images. You download them." },
+    { "kicker": "", "headline": "You post it yourself.", "body": "" }
+  ],
+  "caption": "This is the example that comes with Carousel Maker. Replace it with your own words."
+}
