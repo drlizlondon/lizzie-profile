@@ -1086,3 +1086,37 @@ footer .masthead{font-size:.72rem}
   footer nav{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:.6rem}
   footer nav a,footer .masthead{white-space:nowrap}
 }
+
+/* Desktop consistency pass (founder 4 Dec 2026: "pretty bad on laptop"). One gutter, one heading scale, no empty columns. */
+:root{--gutter:clamp(1.4rem,6.5vw,8rem);--h2:clamp(3rem,5vw,5.6rem)}
+.work-with-me>.eyebrow{font-family:var(--sans);font-size:.73rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:inherit}
+@media(min-width:851px){
+  .site-header,.hero,.section,.contact-section,footer{padding-left:var(--gutter);padding-right:var(--gutter)}
+  .projects-section{height:auto;min-height:0;padding-top:clamp(5rem,8vw,8rem);padding-bottom:clamp(4rem,6vw,6rem)}
+  .projects-section .section-heading{margin:0 0 2.5rem}
+  .projects-section .section-heading>div{display:block}
+  .projects-section .section-heading .eyebrow{margin:0 0 1.5rem}
+  .projects-section .section-heading h2{max-width:18ch;font-size:var(--h2);line-height:.95}
+  .project-carousel{height:clamp(34rem,70svh,44rem)}
+  .section-heading h2,.about-grid h2,.work-with-me h2,.contact-copy h2{font-size:var(--h2)}
+  .work-with-me h2{max-width:14ch}
+  .work-with-me-grid{align-items:center;row-gap:1.5rem}
+  .services-list{align-self:end}
+  .work-with-me .primary-link{align-self:start}
+  .services-list span:first-child{border:0;padding-left:0;padding-right:.2rem;color:var(--muted)}
+  .services-list span{white-space:nowrap}
+  .contact-inner{align-items:flex-start}
+}
+@media(min-width:851px){
+  .projects-section .section-heading>div>p:not(.eyebrow),.projects-section .section-heading>p{margin-top:1.25rem}
+  .resource-card>div{align-self:start}
+}
+@media(min-width:851px){
+  .hero{width:auto;margin-left:0;margin-right:0}
+}
+@media(min-width:1700px){
+  :root{--gutter:max(8rem,calc((100vw - 1580px)/2))}
+}
+@media(min-width:851px){
+  .resources-section .section-heading h2{font-size:var(--h2)}
+}
