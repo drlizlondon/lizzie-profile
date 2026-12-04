@@ -155,3 +155,14 @@ test('the portrait image served at og:image/twitter:image exists under public/ s
     );
   }
 });
+
+test('LP-18: carousel phone captures and plain Built & shipped label', () => {
+  assert.match(js, /lp18-phone/);
+  for (const stem of ['bumpnotes', 'big-picture-planner', 'mybishbash']) {
+    assert.ok(js.includes(`./assets/projects/${stem}.png`), `main.js uses assets/projects/${stem}.png`);
+  }
+  const block = css.slice(css.indexOf('/* LP-18 small polish */'));
+  assert.ok(block.length > 0, 'LP-18 CSS block present');
+  const outsideMedia = block.replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}/g, '');
+  assert.match(outsideMedia, /\.services-list span:first-child\{border:0/);
+});

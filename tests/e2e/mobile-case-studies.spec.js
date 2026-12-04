@@ -27,7 +27,7 @@ test('case studies stack cleanly on a phone', async ({ page }) => {
         text: dt.textContent, height: dt.getBoundingClientRect().height, lineHeight: lineHeightOf(dt),
       }));
       const texts = [...el.querySelectorAll('.project-reasoning dd')].map((dd) => dd.getBoundingClientRect().width);
-      const images = [...el.querySelectorAll('.carousel-visual-frame img')].map((img) => img.getBoundingClientRect().width);
+      const images = [...el.querySelectorAll('.carousel-visual-frame img')].filter((img) => img.getBoundingClientRect().width > 0).map((img) => img.getBoundingClientRect().width);
       return { labels, texts, images };
     });
 
@@ -35,7 +35,7 @@ test('case studies stack cleanly on a phone', async ({ page }) => {
       expect(label.height, `label "${label.text}" on slide ${index + 1} wraps`).toBeLessThan(label.lineHeight * 1.6);
     }
     for (const width of metrics.texts) expect(width, `text column on slide ${index + 1}`).toBeGreaterThanOrEqual(280);
-    for (const width of metrics.images) expect(width, `screenshot on slide ${index + 1}`).toBeGreaterThanOrEqual(300);
+    for (const width of metrics.images) expect(width, `screenshot on slide ${index + 1}`).toBeGreaterThanOrEqual(175);
   }
 
   const overflow = await page.evaluate(() => {

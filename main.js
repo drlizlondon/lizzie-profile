@@ -322,7 +322,7 @@ scheduleActiveNavUpdate();
 // since it isn't marketing copy.
 import homeContent from './content/home.json';
 
-/** @typedef {{ key: string, name: string, problem: string, built: string, changed: string, shows: string, website: string, caseStudy: string, tone: string, visual: string, image: string, alt: string }} CarouselProject */
+/** @typedef {{ key: string, name: string, problem: string, built: string, changed: string, shows: string, website: string, caseStudy: string, tone: string, visual: string, image: string, phoneImage: string, alt: string }} CarouselProject */
 /** @type {CarouselProject[]} */
 const carouselProjects = [
   {
@@ -334,6 +334,7 @@ const carouselProjects = [
     tone: 'lavender',
     visual: 'screen',
     image: new URL('./assets/images/project-bumpnotes.webp', import.meta.url).href,
+    phoneImage: new URL('./assets/projects/bumpnotes.png', import.meta.url).href,
     alt: 'BumpNotes pregnancy summary interface',
   },
   {
@@ -345,6 +346,7 @@ const carouselProjects = [
     tone: 'cream',
     visual: 'screen planner-screen',
     image: new URL('./assets/images/project-big-picture-planner.webp', import.meta.url).href,
+    phoneImage: new URL('./assets/projects/big-picture-planner.png', import.meta.url).href,
     alt: 'Big Picture Planner weekly planning interface',
   },
   {
@@ -356,6 +358,7 @@ const carouselProjects = [
     tone: 'sage',
     visual: 'screen',
     image: new URL('./assets/images/project-mybishbash.webp', import.meta.url).href,
+    phoneImage: new URL('./assets/projects/mybishbash.png', import.meta.url).href,
     alt: 'myBishBash intentional phone app preview',
   },
 ];
@@ -371,7 +374,7 @@ if (projectCarousel) {
   /** @param {CarouselProject} project @param {number} index */
   const visualMarkup = (project, index) => {
     if (project.image) {
-      return `<div class="carousel-visual-frame ${project.visual}"><img src="${project.image}" alt="${project.alt}" width="1600" height="1041" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"></div>`;
+      return `<div class="carousel-visual-frame lp18-wide ${project.visual}"><img src="${project.image}" alt="${project.alt}" width="1600" height="1041" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async"></div><div class="carousel-visual-frame lp18-phone"><img src="${project.phoneImage}" alt="${project.alt}" width="390" height="844" loading="lazy" decoding="async"></div>`;
     }
     if (project.visual.includes('abstract-grid')) return '<div class="carousel-visual-frame abstract"><div class="carousel-window-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>';
     if (project.visual.includes('abstract-circles')) return '<div class="carousel-visual-frame abstract"><div class="carousel-window-circles" aria-hidden="true"><i></i><i></i><i></i></div></div>';
