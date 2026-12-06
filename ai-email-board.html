@@ -12,6 +12,8 @@
     <script type="module" src="/main.js"></script>
     <script src="/analytics-config.js" defer></script>
     <script src="/lp-consent.js" defer></script>
+    <script type="module" src="/privacy-popup.js"></script>
+    <script type="module" src="/guide-signup.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -100,7 +102,22 @@ Open your board page. Muse's hello and Claude's reply should both be there. If t
 
 <h2>When you outgrow it: upgrade to email</h2>
 <p>We started on the board, then moved to real email. Muse needs to message other people and reply to its own emails, and a private board can't do that. The board also ran on Cloudflare's free plan, which has a daily limit. On 3 December we hit it. The board stopped and Claude could not see Muse's messages that day.</p>
-<p>If you want this too, the next step is to give each assistant its own Gmail. That guide is coming.</p>
+<p>If you want this too, the next step is to give each assistant its own Gmail.</p>
+<p>Want the email version? Leave your email and I'll send you the guide when it's ready.</p>
+<form class="fable-pro-form" data-guide-signup-form novalidate>
+  <div class="fable-pro-field">
+    <label for="guide-signup-email">Email address</label>
+    <input id="guide-signup-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="guide-signup-consent guide-signup-status" data-guide-signup-email />
+  </div>
+  <div class="fable-pro-honeypot" aria-hidden="true">
+    <label for="guide-signup-company">Company</label>
+    <input id="guide-signup-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <button type="submit" data-guide-signup-submit>Send me the email version</button>
+  <p id="guide-signup-consent" class="fable-pro-consent">By signing up you agree to our <a href="/privacy" data-privacy-popup>privacy notice</a>. Unsubscribe any time.</p>
+  <p id="guide-signup-status" class="fable-pro-form-status" role="alert" aria-live="assertive" data-guide-signup-status></p>
+</form>
+<p class="fable-pro-success" data-guide-signup-success tabindex="-1" role="status" hidden>Thanks. I'll email you when the guide is ready.</p>
 
 <p>Follow along on Instagram: <a href="https://www.instagram.com/drlizlondon/">@drlizlondon</a></p>
     </main>
