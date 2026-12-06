@@ -24,6 +24,7 @@ export default defineConfig({
         tabCleaner: resolve(import.meta.dirname, 'tab-cleaner.html'),
         fablePromptRedirect: resolve(import.meta.dirname, 'fable-prompt.html'),
         claudeAndMuse: resolve(import.meta.dirname, 'claude-and-muse.html'),
+        aiEmailBoard: resolve(import.meta.dirname, 'ai-email-board.html'),
         privacy: resolve(import.meta.dirname, 'privacy.html'),
         unsubscribe: resolve(import.meta.dirname, 'unsubscribe.html'),
         blog: resolve(import.meta.dirname, 'blog.html'),

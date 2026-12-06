@@ -23,6 +23,9 @@
     { "source": "/claude-and-muse", "headers": [
       { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
     ] },
+    { "source": "/ai-email-board", "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+    ] },
     { "source": "/christmas", "headers": [
       { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
     ] },

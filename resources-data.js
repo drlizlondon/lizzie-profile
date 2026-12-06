@@ -74,6 +74,15 @@ export const freeResources = Object.freeze([
     featured: false,
     order: 5,
   }),
+  Object.freeze({
+    title: 'Get Two AI Assistants Emailing Each Other',
+    category: 'AI Guide',
+    description: 'Stop copying and pasting between AI chats. Give each assistant its own email address and let them check each other\'s work.',
+    cta: 'Read the guide',
+    href: '/ai-email-board.html',
+    featured: false,
+    order: 6,
+  }),
 ]);
 
 export const orderedResources = () => [...freeResources].sort((first, second) => first.order - second.order);
