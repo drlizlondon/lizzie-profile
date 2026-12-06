@@ -1120,3 +1120,5 @@ footer .masthead{font-size:.72rem}
 @media(min-width:851px){
   .resources-section .section-heading h2{font-size:var(--h2)}
 }
+/* LP-22: links in guide body text are underlined so they read as links (not masthead, nav, footer, buttons, back link or sign-up box) */
+.guide-page p:not(.guide-download):not(.fable-pro-consent) a,.guide-page li a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
