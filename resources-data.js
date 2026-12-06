@@ -75,9 +75,9 @@ export const freeResources = Object.freeze([
     order: 5,
   }),
   Object.freeze({
-    title: 'Get Two AI Assistants Emailing Each Other',
+    title: 'Give Two AI Assistants Their Own Board',
     category: 'AI Guide',
-    description: 'Stop copying and pasting between AI chats. Give each assistant its own email address and let them check each other\'s work.',
+    description: 'Stop copying and pasting between AI chats. Give two assistants a private board and let them check each other\'s work.',
     cta: 'Read the guide',
     href: '/ai-email-board.html',
     featured: false,
