@@ -1122,3 +1122,14 @@ footer .masthead{font-size:.72rem}
 }
 /* LP-22: links in guide body text are underlined so they read as links (not masthead, nav, footer, buttons, back link or sign-up box) */
 .guide-page p:not(.guide-download):not(.fable-pro-consent) a,.guide-page li a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* One text scale for sentence-length text now it is all DM Sans (founder 2026-12-06: "font sizes are odd").
+   Lead sentence one step above body; both hero paragraphs the same body size; no tiny 12-13px copy. */
+.hero-intro strong{font-size:1.25rem;line-height:1.45;letter-spacing:0;max-width:34ch}
+.hero-intro span,.hero-proof-line{font-size:1rem;line-height:1.65}
+.contact-description{font-size:clamp(1.125rem,1.35vw,1.25rem);line-height:1.5}
+.fable-pro-intro .fable-pro-lead{font-size:clamp(1.25rem,1.8vw,1.5rem);line-height:1.35}
+@media(max-width:820px){
+  .hero-intro strong{font-size:1.125rem;line-height:1.45}
+  .hero-intro span,.hero-proof-line{font-size:.9375rem;line-height:1.6}
+  .contact-description{font-size:1.0625rem}
+}
