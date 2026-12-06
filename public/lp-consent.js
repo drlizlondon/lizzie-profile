@@ -216,9 +216,11 @@
       '#lp-analytics-consent p{margin:0;color:var(--muted,#666)}' +
       '#lp-analytics-consent a{color:var(--ink,#151515);font-weight:700;white-space:nowrap}' +
       '.lp-consent-actions{display:flex;flex:0 0 auto;gap:8px}' +
-      '.lp-consent-actions button{flex:1;border:1px solid var(--ink,#151515);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#151515);cursor:pointer;font:700 12px/1 var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);min-height:32px;padding:0 10px}' +
+      '.lp-consent-actions button{flex:1;border:1px solid var(--ink,#151515);border-radius:8px;background:var(--surface,#fff);color:var(--ink,#151515);cursor:pointer;font:700 12px/1 var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);min-height:44px;padding:0 10px}' +
       '[data-lp-privacy-choices]:focus-visible{outline:2px solid #684ba5;outline-offset:4px;border-radius:2px}' +
-      '@media(max-width:620px){#lp-analytics-consent{flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}#lp-analytics-consent p{font-size:11.5px}.lp-consent-actions{justify-content:stretch}.lp-consent-actions button{min-height:32px}}';
+      '@media(max-width:620px){#lp-analytics-consent{flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px}#lp-analytics-consent p{font-size:11.5px}.lp-consent-actions{justify-content:stretch}.lp-consent-actions button{min-height:44px}}' +
+      /* Short viewports (small phones, large text): a bottom bar would sit on the hero CTA, so anchor it to the top instead. */
+      '@media(max-height:700px){#lp-analytics-consent{top:6px;bottom:auto}}';
     document.head.appendChild(style);
   }
 
