@@ -122,7 +122,19 @@
         root.querySelectorAll('input[type=checkbox][data-id]').forEach(function (b) { b.checked = false; });
         progress();
       },
-      refreshSection: function (sid) { renderAdded(sid); progress(); }
+      refreshSection: function (sid) { renderAdded(sid); progress(); },
+      highlight: function (sid, text) {
+        var t = text.trim().toLowerCase();
+        var sec = root.querySelector('[data-section="' + sid + '"]');
+        if (!sec) return;
+        Array.prototype.forEach.call(sec.querySelectorAll('.txt'), function (n) {
+          if (n.textContent.trim().toLowerCase() !== t) return;
+          var row = n.closest('.row') || n.parentNode;
+          row.classList.add('o-flash');
+          if (row.scrollIntoView) row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          setTimeout(function () { row.classList.remove('o-flash'); }, 2500);
+        });
+      }
     });
   }
   var notes = document.getElementById('notes');

@@ -312,6 +312,7 @@ test('Base href: every page pins relative links to the folder (clean-URL redirec
 
 // ---- LP-23b: day by day (outings) ----
 const O = () => load('outings.js').LP23Outings;
+const SECS = [{ id: 'nappy-bag', name: 'Nappy bag', items: ['Nappies', 'Muslin'] }, { id: 'before-you-go', name: 'Before you go', items: ['Phone charger'] }];
 const freshState = () => ({ ticks: {}, added: {}, notes: '', outings: [] });
 
 test('Outings: starting one clears ticks but keeps her added items and notes', () => {
@@ -364,16 +365,21 @@ test('Outings: rating and "forgot" add the item to her list; empty input adds no
   assert.equal(o.rate(s, id, 'small'), true);
   assert.equal(o.rate(s, id, 'great'), false);
   assert.equal(s.outings[0].rating, 'small');
-  assert.equal(o.forget(s, id, '   ', 'before-you-go', []), 'empty');
+  assert.equal(o.forget(s, id, '   ', 'before-you-go', SECS), 'empty');
   assert.deepEqual([...s.outings[0].forgot], []);
-  assert.equal(o.forget(s, id, ' Muslin ', 'before-you-go', ['Phone charger']), 'added');
-  assert.deepEqual(JSON.parse(JSON.stringify(s.added)), { 'before-you-go': ['Muslin'] });
-  assert.deepEqual([...s.outings[0].forgot], ['Muslin']);
-  // already on that list: not added twice, but still counted as forgotten
-  assert.equal(o.forget(s, id, 'muslin', 'before-you-go', []), 'exists');
-  assert.equal(s.added['before-you-go'].length, 1);
+  assert.equal(o.forget(s, id, ' Mittens ', 'before-you-go', SECS), 'added');
+  assert.deepEqual(JSON.parse(JSON.stringify(s.added)), { 'before-you-go': ['Mittens'] });
+  assert.deepEqual([...s.outings[0].forgot], ['Mittens']);
+  // the Muslin case: already in Nappy bag (another section), so it is NOT added under Before you go,
+  // but it still counts as forgotten. Case and spaces do not matter.
+  assert.equal(o.forget(s, id, ' muslin ', 'before-you-go', SECS), 'exists');
+  assert.deepEqual(JSON.parse(JSON.stringify(s.added)), { 'before-you-go': ['Mittens'] });
+  assert.equal(o.locate(s, 'MUSLIN', SECS).id, 'nappy-bag');
   assert.equal(s.outings[0].forgot.length, 2);
-  assert.equal(o.forget(s, id, 'Phone charger', 'before-you-go', ['Phone charger']), 'exists');
+  // already on her own added list in any section
+  assert.equal(o.forget(s, id, 'mittens', 'nappy-bag', SECS), 'exists');
+  assert.equal(o.forget(s, id, 'Phone charger', 'nappy-bag', SECS), 'exists');
+  assert.equal(o.locate(s, 'Nope', SECS), null);
 });
 
 test('Outings: summary counts come only from her ratings; empty state has no numbers', () => {
@@ -407,7 +413,7 @@ test('Outings: most often forgotten is by count, up to 3, from what she typed', 
   const s = freshState();
   const out = (date, ...things) => {
     o.begin(s, date, ''); const id = s.outings[s.outings.length - 1].id;
-    o.rate(s, id, 'small'); things.forEach((t) => o.forget(s, id, t, 'before-you-go', []));
+    o.rate(s, id, 'small'); things.forEach((t) => o.forget(s, id, t, 'before-you-go', SECS));
   };
   out('2026-12-01', 'Muslin', 'Hat');
   out('2026-12-02', 'muslin', 'Dummy');
@@ -489,4 +495,13 @@ test('Outings: every guide page loads outings.js before guide.js; downloads carr
   assert.doesNotThrow(() => new vm.Script(script));
   // a download without the flag is unchanged
   assert.ok(!E.build({ title: 'x', look: 'a', sections: [] }).includes('Going out today'));
+});
+
+test('Outings: going out is one tap (no field before it); "Where to?" lives in the started outing card', () => {
+  const src = read('outings.js');
+  const go = src.slice(src.indexOf('function goCard'), src.indexOf('function rateCard'));
+  const before = go.slice(go.indexOf("'Day by day'"), go.indexOf("btn('Going out today'"));
+  assert.ok(!/o-where|createElement|el\('input'/.test(before), 'nothing to fill in before the button');
+  assert.match(go, /begin\(state, today\(\), ''\)/);
+  assert.match(go.slice(go.indexOf('if (cur)')), /o-where/);
 });

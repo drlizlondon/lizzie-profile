@@ -81,19 +81,28 @@
       return true;
     }
     function has(list, text) {
-      var t = text.toLowerCase();
-      return list.some(function (x) { return String(x).toLowerCase() === t; });
+      var t = text.trim().toLowerCase();
+      return list.some(function (x) { return String(x).trim().toLowerCase() === t; });
     }
-    /* Records what she forgot and adds it to her list. starters = the item texts already in that section.
-       Returns 'added', 'exists' (already on that section's list, still counted as forgotten) or 'empty'. */
-    function forget(state, id, text, sectionId, starters) {
+    /* Finds the section (any section) whose list already has this item, case-insensitive and trimmed.
+       sections = [{id, name, items:[texts on the page]}]. Returns the section or null. */
+    function locate(state, text, sections) {
+      var t = String(text || '').trim();
+      if (!t) return null;
+      for (var i = 0; i < sections.length; i++) {
+        if (has(sections[i].items || [], t) || has(state.added[sections[i].id] || [], t)) return sections[i];
+      }
+      return null;
+    }
+    /* Records what she forgot and, unless it is already on ANY section's list, adds it to sectionId.
+       Returns 'added', 'exists' (already on a list: still counted as forgotten, not added again) or 'empty'. */
+    function forget(state, id, text, sectionId, sections) {
       var o = find(state, id);
       var t = String(text || '').trim();
       if (!o || !t) return 'empty';
       o.forgot.push(t);
-      var list = state.added[sectionId] || [];
-      if (has(list, t) || has(starters || [], t)) return 'exists';
-      state.added[sectionId] = list.concat([t]);
+      if (locate(state, t, sections || [])) return 'exists';
+      state.added[sectionId] = (state.added[sectionId] || []).concat([t]);
       return 'added';
     }
     /* Counts from her own ratings only. */
@@ -140,7 +149,7 @@
       '.o-dot .none{background:transparent;border-style:dashed;opacity:.7}' +
       '.o-dot:focus-visible,.o-btn:focus-visible{outline:3px solid currentColor;outline-offset:2px}' +
       '.o-big{font-size:18px;margin:6px 0}.o-list{margin:4px 0 0;padding-left:20px}' +
-      '@media print{.outings{display:none}}';
+      '.o-flash{background:#ffe08a !important;outline:3px solid currentColor;outline-offset:2px;color:#2b1a00}@media print{.outings{display:none}}';
 
     /* host: {mount, state, save(), sections():[{id,name,starters():[text]}], ticked():[ids], clearTicks(), refreshSection(id), today?:()=>iso} */
     function ui(host) {
@@ -151,7 +160,6 @@
         doc.head.appendChild(st);
       }
       var state = host.state;
-      var whereText = '';
       var forgotId = null, openId = null, msg = '', picked = '', shownDot = '';
       var root = doc.createElement('div');
       root.className = 'outings';
@@ -176,22 +184,22 @@
         c.setAttribute('data-o', 'go');
         if (cur) {
           c.appendChild(el('h2', '', 'Out today'));
-          c.appendChild(el('p', 'o-date', label(cur.date) + (cur.where ? ' · ' + cur.where : '')));
-          c.appendChild(el('p', '', 'Tick things off as they go in the bag.'));
+          c.appendChild(el('p', 'o-date', label(cur.date)));
+          var wl = el('label', 'o-lab', 'Where to? (optional)');
+          wl.setAttribute('for', 'o-where');
+          var wi = el('input', 'o-field');
+          wi.type = 'text'; wi.id = 'o-where'; wi.autocomplete = 'off'; wi.value = cur.where;
+          wi.setAttribute('maxlength', '60');
+          wi.addEventListener('input', function () { cur.where = wi.value.trim(); host.save(); });
+          c.appendChild(wl); c.appendChild(wi);
+          c.appendChild(el('p', 'o-msg', 'Tick things off as they go in the bag.'));
           return c;
         }
         c.appendChild(el('h2', '', 'Day by day'));
         c.appendChild(el('p', 'o-date', 'Today, ' + label(today())));
-        var lab = el('label', 'o-lab', 'Where to? (optional)');
-        lab.setAttribute('for', 'o-where');
-        var inp = el('input', 'o-field');
-        inp.type = 'text'; inp.id = 'o-where'; inp.value = whereText; inp.autocomplete = 'off';
-        inp.setAttribute('maxlength', '60');
-        inp.addEventListener('input', function () { whereText = inp.value; });
-        c.appendChild(lab); c.appendChild(inp);
         c.appendChild(btn('Going out today', '', function () {
-          var r = begin(state, today(), whereText);
-          if (r.created) { whereText = ''; host.clearTicks(); }
+          var r = begin(state, today(), '');
+          if (r.created) host.clearTicks();
           host.save(); render();
         }));
         return c;
@@ -227,12 +235,15 @@
             c.appendChild(btn('Add to my list', '', function () {
               var sid = sel.value;
               var sec = secs.filter(function (s) { return s.id === sid; })[0];
+              var all = secs.map(function (x) { return { id: x.id, name: x.name, items: x.starters() }; });
               var text = inp.value.trim();
-              var r = forget(state, o.id, text, sid, sec ? sec.starters() : []);
+              var r = forget(state, o.id, text, sid, all);
               if (r === 'empty') { msg = 'Type what you forgot first.'; render(); return; }
               picked = sid;
-              msg = r === 'added' ? 'Added "' + text + '" to ' + (sec ? sec.name : 'your list') + '.' : '"' + text + '" is already on that list.';
+              var where = r === 'exists' ? locate(state, text, all) : null;
+              msg = r === 'added' ? 'Added "' + text + '" to ' + (sec ? sec.name : 'your list') + '.' : '"' + text + '" is already on your list' + (where ? ' (' + where.name + ').' : '.');
               host.save(); host.refreshSection(sid); render();
+              if (where && host.highlight) host.highlight(where.id, text);
             }));
             c.appendChild(btn('Done', 'o-alt', function () { forgotId = null; msg = ''; render(); }));
           } else {
@@ -317,7 +328,7 @@
     }
     return {
       CAP: CAP, RATINGS: RATINGS, label: label, isoDate: isoDate, norm: norm, outingOk: outingOk, current: current, pending: pending,
-      begin: begin, setTicked: setTicked, rate: rate, forget: forget, stats: stats, ui: ui
+      locate: locate, begin: begin, setTicked: setTicked, rate: rate, forget: forget, stats: stats, ui: ui
     };
   }
   var api = factory();
