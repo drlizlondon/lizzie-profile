@@ -16,6 +16,7 @@ body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-famil
 body[data-look=a]{--bg:#f8f5ee;--ink:#141210;--accent:#6b1f2a;--on:#f8f5ee;--card:transparent;--line:#141210;--r:0;--font:"Avenir Next",Avenir,"Helvetica Neue",Helvetica,Arial,sans-serif;--head:Didot,"Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;--shadow:none}
 body[data-look=b]{--bg:#fff;--ink:#111;--accent:#2b4bff;--on:#fff;--card:#ffd23f;--line:#111;--r:0;--font:system-ui,-apple-system,Arial,sans-serif;--head:system-ui,Arial,sans-serif;--shadow:4px 4px 0 #111}
 body[data-look=c]{--bg:#fdf4f9;--ink:#4a3b57;--accent:#8b5fbf;--on:#fff;--card:#fff;--line:#d9c6ee;--r:18px;--font:ui-rounded,'Trebuchet MS',system-ui,sans-serif;--head:'Bradley Hand','Segoe Print','Comic Sans MS',cursive;--shadow:0 4px 14px rgba(139,95,191,.12)}
+body[data-look=d]{--bg:#fbf3ea;--ink:#4a2f2c;--accent:#c4776c;--on:#fffaf5;--card:#fff;--line:#ecd5cc;--r:16px;--font:"Avenir Next",Avenir,"Helvetica Neue",Helvetica,Arial,sans-serif;--head:Baskerville,"Hoefler Text","Palatino Linotype",Palatino,Georgia,serif;--shadow:0 4px 14px rgba(196,119,108,.12)}
 .wrap{max-width:600px;margin:0 auto;padding:20px 16px 48px}
 h1{font-family:var(--head);font-size:30px;margin:0 0 4px}
 h2{font-family:var(--head);font-size:22px;margin:28px 0 8px}
@@ -64,6 +65,10 @@ body[data-look=a] .sec{border:0;border-top:1px solid #cfc8b8;border-radius:0;pad
 body[data-look=a] .preview h3{font-weight:400;font-style:italic;font-size:22px}
 body[data-look=a] .draft{border-bottom:1px solid #e3dccb}
 .mast{display:none}
+body[data-look=d] h1{text-align:center;font-weight:400;font-size:38px;padding-top:38px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='30' viewBox='0 0 34 30'%3E%3Cpath d='M17 27C5 18 2 12 2 8a7 7 0 0 1 15-2 7 7 0 0 1 15 2c0 4-3 10-15 19z' fill='none' stroke='%23c4776c' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center top/26px}
+body[data-look=d] h2{font-style:italic;font-weight:400;color:#a85a50}
+body[data-look=d] .btn,body[data-look=d] .seg button,body[data-look=d] .chip{border-radius:99px}
+body[data-look=d] .card,body[data-look=d] .plan .area,body[data-look=d] .sec{border-width:1px}
 body[data-look=a] .mast{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid #141210;padding-bottom:10px}
 @media print{#covers-slot{display:none}body>.wrap>*:not(.preview):not(.nhs){display:none}.wrap{padding:0}body{background:#fff;color:#000}.preview .row,.counter{display:none}.card{border:0;box-shadow:none}.pitem input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:2px solid #000;border-radius:0}}
 .sec{border:2px solid var(--line);border-radius:var(--r);padding:10px;margin-top:10px}
@@ -111,7 +116,7 @@ body[data-look=a] .mast{display:flex;justify-content:space-between;font-size:11p
 <input id="restore" type="file" accept="application/json,.json" style="position:absolute;width:1px;height:1px;opacity:0" aria-label="Restore from a backup"></div>
 <p class="small" id="backup-msg" role="status"></p>
 
-<p class="nav"><a href="index.html">All three looks</a><a href="version-a.html">Sample guide</a></p>
+<p class="nav"><a href="index.html">All the looks</a><a href="version-a.html">Sample guide</a></p>
 <p class="small">Prepared by Dr Liz London</p>
 </main>
 <script src="topics.js"></script>

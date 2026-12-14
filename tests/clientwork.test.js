@@ -7,7 +7,7 @@ import vm from 'node:vm';
 const DIR = new URL('../public/clientwork/c1-marmzk/', import.meta.url).pathname;
 const ROOT = new URL('../', import.meta.url).pathname;
 const read = (f) => readFileSync(join(DIR, f), 'utf8');
-const PAGES = ['index.html', 'version-a.html', 'version-b.html', 'version-c.html', 'studio.html'];
+const PAGES = ['index.html', 'version-a.html', 'version-b.html', 'version-c.html', 'version-d.html', 'studio.html'];
 
 // Her list, word for word (from the LP-23 spec, "Client material").
 const EXPECTED = [
@@ -65,7 +65,7 @@ test('G1/A9: blank export has empty title-less body and no site link or remote a
 
 test('A9: downloaded file for each look is self-contained', () => {
   const E = load('export.js').LP23Export;
-  for (const look of ['a', 'b', 'c']) {
+  for (const look of ['a', 'b', 'c', 'd']) {
     const html = E.build({ title: 'My <list>', look, who: 'someone', nhs: true,
       sections: [{ name: 'One', items: ['x', 'y'] }], parts: [{ h: 'H', p: 'p', ol: ['s'] }] });
     assert.ok(!/drlizlondon/i.test(html));
@@ -109,18 +109,19 @@ test('My look: saves in the studio key, keeps drafts, and says the line to send'
   assert.equal(L.line('a'), 'I picked Editorial');
   assert.equal(L.line('b'), 'I picked Bold');
   assert.equal(L.line('c'), 'I picked Soft');
+  assert.equal(L.line('d'), 'I picked Mum life');
   assert.equal(L.pick('z', st), false);
   assert.equal(L.pick('a', fakeStorage({}, { blocked: true })), false);
   assert.equal(L.pick('c', fakeStorage()), true);
 });
 
 test('Studio, index and versions wire the look choice', () => {
-  for (const p of ['version-a.html', 'version-b.html', 'version-c.html']) assert.match(read(p), /id="mine"[^>]*>This is my look</);
-  assert.equal((read('index.html').match(/>This is my look</g) || []).length, 3);
+  for (const p of ['version-a.html', 'version-b.html', 'version-c.html', 'version-d.html']) assert.match(read(p), /id="mine"[^>]*>This is my look</);
+  assert.equal((read('index.html').match(/>This is my look</g) || []).length, 4);
   assert.match(read('index.html'), /Your content kit\./);
   assert.match(read('index.html'), /1\. Pick the look you love\. 2\. Add your content, one piece at a time\. Everything saves on this phone\./);
-  for (const p of ['index.html', 'version-a.html', 'version-b.html', 'version-c.html']) assert.ok(!/Version [ABC]/.test(read(p)), p);
-  assert.match(read('studio.js'), /\['a', 'Editorial'\], \['b', 'Bold'\], \['c', 'Soft'\]/);
+  for (const p of ['index.html', 'version-a.html', 'version-b.html', 'version-c.html', 'version-d.html']) assert.ok(!/Version [ABCD]/.test(read(p)), p);
+  assert.match(read('studio.js'), /\['a', 'Editorial'\], \['b', 'Bold'\], \['c', 'Soft'\], \['d', 'Mum life'\]/);
 });
 
 const SAMPLE_STUDIO = {
@@ -273,4 +274,30 @@ test('Covers: blank title disables Make covers; nothing is pre-filled', () => {
   assert.match(c, /i\.value = ''/);
   assert.ok(!/Dr Liz|drlizlondon/i.test(c));
   assert.match(c, /e\.g\. what's inside/);
+});
+
+test('Mum life is a full fourth look: page, index card, studio, backup, download, cover default', () => {
+  const d = read('version-d.html');
+  assert.match(d, /data-guide="d"/);
+  for (const id of ['dl', 'print', 'mine', 'covers', 'notes', 'progress-bar']) assert.ok(d.includes('id="' + id + '"'), id);
+  assert.ok(d.includes('type="submit">Add<') && d.includes('class="scr"') && d.includes('class="heart"'));
+  assert.ok(!/<link|<img|@import|url\(|https?:/i.test(d), 'version-d is self-contained');
+  const idx = read('index.html');
+  assert.match(idx, /data-look="d"[\s\S]*<iframe src="version-d.html"/);
+  assert.match(idx, /<h2>Mum life</);
+  assert.match(read('studio.html'), /body\[data-look=d\]\{/);
+  assert.match(read('studio.js'), /\/\^\[abcd\]\$\//);
+  const B = load('backup.js').LP23Backup;
+  const st = { look: 'd', plan: {}, drafts: [] };
+  assert.ok(B.parse(JSON.stringify(B.build(st, { d: { ticks: { 'pram-0': true }, added: {}, notes: '' } })), 7).data);
+  const E = load('export.js').LP23Export;
+  const html = E.build({ title: 'Leaving the house', look: 'd', sections: [{ name: 'A', items: ['x'] }] });
+  assert.ok(html.includes('#fbf3ea') && html.includes('<span class="s">Leaving</span>'));
+  assert.match(read('guide.js'), /look: root\.getAttribute\('data-guide'\)/);
+});
+
+test('No sample photo or props: nothing from Unsplash in the client work, no coffee cup', () => {
+  for (const f of readdirSync(DIR)) assert.ok(!/unsplash|pram\.jpg|images\.unsplash/i.test(readFileSync(join(DIR, f), 'utf8')), f);
+  assert.ok(!/coffee|sprig|paintProps/i.test(read('covers.js')));
+  assert.ok(!readdirSync(DIR).some((f) => /\.(jpe?g|png|webp|gif)$/i.test(f)));
 });

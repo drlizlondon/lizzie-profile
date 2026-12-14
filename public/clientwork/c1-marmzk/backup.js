@@ -4,7 +4,7 @@
   var KEY = 'lp23-studio';
   var KIND = 'content-kit-backup';
   var TYPES = ['post', 'checklist', 'guide'];
-  var LOOKS = ['a', 'b', 'c'];
+  var LOOKS = ['a', 'b', 'c', 'd'];
   function isObj(x) { return x && typeof x === 'object' && !Array.isArray(x); }
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function fileName(d) { return 'content-kit-backup-' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '.json'; }

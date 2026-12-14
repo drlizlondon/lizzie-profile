@@ -30,7 +30,7 @@
     if (raw) S = Object.assign(S, JSON.parse(raw));
   } catch { canSave = false; }
   var q = new URLSearchParams(window.location.search).get('look');
-  if (q && /^[abc]$/.test(q) && !S.picked) S.look = q;
+  if (q && /^[abcd]$/.test(q) && !S.picked) S.look = q;
   if (!canSave) document.getElementById('save-notice').hidden = false;
   function save() {
     if (!canSave) return;
@@ -76,7 +76,7 @@
     document.body.setAttribute('data-look', S.look);
     if ($('covers-slot')) $('covers-slot').textContent = '';
     var box = $('looks'); box.textContent = '';
-    [['a', 'Editorial'], ['b', 'Bold'], ['c', 'Soft']].forEach(function (p) {
+    [['a', 'Editorial'], ['b', 'Bold'], ['c', 'Soft'], ['d', 'Mum life']].forEach(function (p) {
       var b = el('button', null, p[1]); b.type = 'button';
       b.setAttribute('aria-pressed', S.look === p[0] ? 'true' : 'false');
       b.addEventListener('click', function () { S.look = p[0]; save(); renderLooks(); });

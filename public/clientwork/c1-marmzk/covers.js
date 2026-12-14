@@ -222,7 +222,8 @@
     var iw = img.width || img.naturalWidth, ih = img.height || img.naturalHeight;
     var s = Math.max(Z.w / iw, photoH / ih), dw = iw * s, dh = ih * s;
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Z.w, photoH); ctx.clip();
-    ctx.drawImage(img, (Z.w - dw) / 2, (photoH - dh) * 0.4, dw, dh);
+    var oy = Math.min(0, Math.max(photoH - dh, photoH / 2 - dh / 3)); /* crop centred on the upper third, so a head is not cut */
+    ctx.drawImage(img, (Z.w - dw) / 2, oy, dw, dh);
     ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,196,150,0.34)'; ctx.fillRect(0, 0, Z.w, photoH);
     ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = 'rgba(255,214,176,0.07)'; ctx.fillRect(0, 0, Z.w, photoH);
     ctx.restore();
@@ -232,31 +233,6 @@
     var g2 = ctx.createLinearGradient(0, 0, 0, 300);
     g2.addColorStop(0, 'rgba(' + c + ',0.5)'); g2.addColorStop(1, 'rgba(' + c + ',0)');
     ctx.fillStyle = g2; ctx.fillRect(0, 0, Z.w, 300);
-  }
-  function paintProps(ctx, P, T) {
-    var ph = P.phone, k = ph.k;
-    // coffee cup seen from above, beside the phone
-    var r = 70 * k, cx = Math.max(P.z.side + r + 10, ph.x - 40 * k), cy = ph.y + 330 * k;
-    ctx.save();
-    ctx.shadowColor = 'rgba(60,30,20,.22)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
-    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-    ctx.strokeStyle = 'rgba(0,0,0,.08)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, r * 0.9, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = '#fbf7f1'; ctx.beginPath(); ctx.arc(cx - 6 * k, cy - 4 * k, r * 0.62, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#6b4636'; ctx.beginPath(); ctx.arc(cx - 6 * k, cy - 4 * k, r * 0.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.beginPath(); ctx.arc(cx - 18 * k, cy - 16 * k, r * 0.16, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fbf7f1'; rr(ctx, cx + r * 0.52, cy - 10 * k, r * 0.4, 20 * k, 10 * k); ctx.fill();
-    // a sprig on the other side
-    var sx = ph.x + ph.w + 22 * k, sy = ph.y + 520 * k;
-    ctx.save(); ctx.strokeStyle = T.accent; ctx.fillStyle = T.accent; ctx.globalAlpha = 0.55; ctx.lineWidth = 4 * k; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(sx + 40 * k, sy - 140 * k, sx + 20 * k, sy - 300 * k); ctx.stroke();
-    for (var i = 0; i < 6; i++) {
-      var t = (i + 1) / 7, qx = sx + 40 * k * 2 * t * (1 - t) + 20 * k * t * t, qy = sy - 140 * k * 2 * t * (1 - t) - 300 * k * t * t;
-      var side = i % 2 ? 1 : -1;
-      ctx.save(); ctx.translate(qx, qy); ctx.rotate(side * 0.9 - 0.3);
-      ctx.beginPath(); ctx.ellipse(side * 22 * k, 0, 24 * k, 9 * k, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-    }
-    ctx.restore();
   }
   function paintPhone(ctx, P, T, spec) {
     var ph = P.phone, k = ph.k, w = ph.w, h = ph.h, ink = T.screenInk || T.ink;
@@ -356,7 +332,7 @@
     if (P.mode === 'photo') {
       ctx.save(); clipFor(ctx, Z, look); paintPhoto(ctx, Z, spec.photo, P, T); ctx.restore();
     } else {
-      ctx.save(); clipFor(ctx, Z, look); paintProps(ctx, P, T); paintPhone(ctx, P, T, spec); ctx.restore();
+      ctx.save(); clipFor(ctx, Z, look); paintPhone(ctx, P, T, spec); ctx.restore();
     }
     paintFrame(ctx, Z, look, P.mode === 'photo');
     var center = !!T.center, x = center ? Z.w / 2 : Z.side;

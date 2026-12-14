@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var KEY = 'lp23-studio';
-  var NAMES = { a: 'Editorial', b: 'Bold', c: 'Soft' };
+  var NAMES = { a: 'Editorial', b: 'Bold', c: 'Soft', d: 'Mum life' };
   function read(st) {
     try { var r = st.getItem(KEY); return r ? JSON.parse(r) : {}; } catch { return null; }
   }
