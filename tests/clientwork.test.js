@@ -301,3 +301,11 @@ test('No sample photo or props: nothing from Unsplash in the client work, no cof
   assert.ok(!/coffee|sprig|paintProps/i.test(read('covers.js')));
   assert.ok(!readdirSync(DIR).some((f) => /\.(jpe?g|png|webp|gif)$/i.test(f)));
 });
+
+test('Base href: every page pins relative links to the folder (clean-URL redirect drops the trailing slash)', () => {
+  for (const f of PAGES) {
+    const h = read(f);
+    const head = h.slice(h.indexOf('<head>'), h.indexOf('</head>'));
+    assert.match(head, /<base href="\/clientwork\/c1-marmzk\/">/, `${f} lacks <base href>`);
+  }
+});
