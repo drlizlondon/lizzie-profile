@@ -75,7 +75,7 @@
   function renderLooks() {
     document.body.setAttribute('data-look', S.look);
     var box = $('looks'); box.textContent = '';
-    [['a', 'A Warm'], ['b', 'B Bold'], ['c', 'C Soft']].forEach(function (p) {
+    [['a', 'A Editorial'], ['b', 'B Bold'], ['c', 'C Soft']].forEach(function (p) {
       var b = el('button', null, p[1]); b.type = 'button';
       b.setAttribute('aria-pressed', S.look === p[0] ? 'true' : 'false');
       b.addEventListener('click', function () { S.look = p[0]; save(); renderLooks(); });

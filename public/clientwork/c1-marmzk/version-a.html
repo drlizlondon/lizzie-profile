@@ -5,62 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Leaving the house with two under two (Warm editorial)</title>
+<title>Leaving the house with two under two (Editorial)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;overflow-x:hidden}
+body{margin:0;overflow-x:hidden;background:#f8f5ee;color:#141210;font-family:"Avenir Next",Avenir,"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55}
 input,textarea,button{font:inherit;font-size:16px}
-a{color:inherit}
-.wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
-.item{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;cursor:pointer}
-.item input{width:28px;height:28px;flex:none;margin:0}
-.row{display:flex;align-items:center;gap:8px;list-style:none}
-.row .item{flex:1}
+.wrap{max-width:560px;margin:0 auto;padding:18px 24px 56px}
+.mast{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid #141210;padding-bottom:10px}
+.cover{padding:28px 0 8px}
+.frame{display:block;width:100%;height:auto;margin-bottom:26px}
+.kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6b1f2a;margin:0 0 12px}
+h1{font-family:Didot,"Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;font-weight:400;font-size:56px;line-height:.98;letter-spacing:-.02em;margin:0 0 18px}
+.dek{font-family:Didot,"Bodoni 72","Playfair Display",Georgia,serif;font-style:italic;font-size:19px;margin:0 0 26px;color:#4a443d}
+.small{font-size:12px;letter-spacing:.04em;color:#5d564d}
+.bar{height:1px;background:#cfc8b8;position:relative}
+.bar>i{position:absolute;left:0;top:-1px;height:3px;width:0;background:#6b1f2a;transition:width .2s}
+#progress-text{font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:10px 0 0}
+section{margin:44px 0 0;border-top:1px solid #141210;padding-top:14px}
+.num{font-size:11px;letter-spacing:.24em;color:#6b1f2a;margin:0}
+h2{font-family:Didot,"Bodoni 72","Playfair Display",Georgia,serif;font-weight:400;font-style:italic;font-size:32px;line-height:1.1;margin:4px 0 10px}
 ul{margin:0;padding:0}
-.rm{min-height:44px;min-width:44px;border:0;background:transparent;text-decoration:underline;cursor:pointer;color:inherit}
-form.add{display:flex;gap:8px;margin-top:8px}
-form.add input{flex:1;min-width:0;min-height:48px;padding:0 12px}
-form.add button{min-height:48px;min-width:64px;padding:0 16px;cursor:pointer}
-textarea{width:100%;min-height:120px;padding:12px}
-.bar{height:14px;overflow:hidden}
-.bar>i{display:block;height:100%;width:0;transition:width .2s}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 8px}
-.nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;text-decoration:none}
-.small{font-size:13px}
-.dlb{min-height:48px;padding:0 16px;cursor:pointer;border:2px solid currentColor;background:transparent;border-radius:inherit}@media print{.nav,.add,.rm,textarea,#save-notice{display:none}body{background:#fff}section{box-shadow:none;border:0;background:#fff}.item input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:2px solid #000;border-radius:0}}
-#save-notice{padding:12px;margin:12px 0}
-
-body{background:#f6efe2;color:#3b2f27;font-family:Georgia,'Times New Roman',serif;line-height:1.5}
-.hero{height:200px;border-radius:2px;margin-bottom:20px;background:
- radial-gradient(circle at 70% 30%,#f3d9a8 0 18%,transparent 19%),
- linear-gradient(160deg,#e9c9a0,#c98f6a 55%,#8c5a43);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;left:-20px;bottom:-30px;width:240px;height:120px;border-radius:50%;background:#6f4733;opacity:.55}
-.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a8553a;margin:0}
-h1{font-weight:400;font-size:34px;line-height:1.15;margin:6px 0 12px}
-h2{font-weight:400;font-style:italic;font-size:24px;margin:0 0 6px;border-bottom:1px solid #d9c8aa;padding-bottom:6px}
-section{margin:26px 0}
-.item{border-bottom:1px solid #eadfc9}
-.item input{accent-color:#a8553a}
-.bar{background:#e6d8bd}.bar>i{background:#a8553a}
-form.add input,textarea{border:1px solid #c9b794;background:#fffaf0;border-radius:2px;color:inherit}
-form.add button{background:#a8553a;color:#fff;border:0;border-radius:2px}
-.nav a{border:1px solid #a8553a;color:#a8553a;border-radius:2px}
-#save-notice{background:#fbe9d2;border:1px solid #d9b98a}
+.row{display:flex;align-items:center;gap:8px;list-style:none;border-bottom:1px solid #e3dccb}
+.item{display:flex;align-items:center;gap:16px;min-height:52px;flex:1;cursor:pointer;font-size:17px}
+.item input{-webkit-appearance:none;appearance:none;width:22px;height:22px;flex:none;margin:0;border:1px solid #141210;border-radius:0;background:transparent}
+.item input:checked{border-color:#6b1f2a;background:#f8f5ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M4 11.5l5 5L18 6' fill='none' stroke='%236b1f2a' stroke-width='1.6'/%3E%3C/svg%3E") center/100% no-repeat}
+.item input:checked+.txt{color:#8a8377;text-decoration:line-through;text-decoration-thickness:1px}
+.rm{min-height:44px;min-width:44px;border:0;background:transparent;color:#6b1f2a;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+form.add{display:flex;gap:12px;margin-top:10px}
+form.add input{flex:1;min-width:0;min-height:48px;padding:0 2px;border:0;border-bottom:1px solid #141210;background:transparent;border-radius:0;color:inherit}
+form.add input::placeholder,textarea::placeholder{color:#8a8377;font-family:Didot,"Bodoni 72","Playfair Display",Georgia,serif;font-style:italic}
+button.line,form.add button,.nav a{min-height:48px;min-width:64px;padding:0 18px;border:1px solid #141210;border-radius:0;background:transparent;color:#141210;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+textarea{width:100%;min-height:130px;padding:12px 2px;border:0;border-bottom:1px solid #141210;background:transparent;border-radius:0;color:inherit}
+label.lab{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5d564d}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}
+.nav a:last-child{background:#6b1f2a;border-color:#6b1f2a;color:#f8f5ee}
+.foot{margin-top:34px;border-top:1px solid #141210;padding-top:10px;display:flex;justify-content:space-between}
+#save-notice{padding:12px 0;margin:12px 0;border-top:1px solid #6b1f2a;border-bottom:1px solid #6b1f2a;color:#6b1f2a}
+@media print{.nav,.add,.rm,textarea,label.lab,#save-notice,.frame{display:none}body{background:#fff}.item input{border-color:#000;background:#fff}.item input:checked{background:#fff}}
 </style>
 </head>
 <body>
 <main class="wrap" data-guide="a">
-<header class="hero">
-<p class="kicker">Version A: Warm editorial</p>
+<div class="mast"><span>Two under two</span><span>Issue 01</span></div>
+<header class="cover">
+<svg class="frame" viewBox="0 0 400 190" role="img" aria-label="Abstract line drawing" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="398" height="188" fill="none" stroke="#141210" stroke-width=".8"/>
+<rect x="10" y="10" width="380" height="170" fill="none" stroke="#6b1f2a" stroke-width=".5"/>
+<g fill="none" stroke="#6b1f2a" stroke-width=".6">
+<circle cx="270" cy="95" r="20"/><circle cx="270" cy="95" r="36"/><circle cx="270" cy="95" r="52"/><circle cx="270" cy="95" r="68"/><circle cx="270" cy="95" r="84"/>
+</g>
+<g fill="none" stroke="#141210" stroke-width=".6"><path d="M10 150 C90 120 150 170 240 130 S350 120 390 100"/><path d="M10 160 C90 130 150 180 240 140 S350 130 390 110"/></g>
+<text x="28" y="60" font-family="Didot,'Bodoni 72','Playfair Display',Georgia,serif" font-size="46" font-style="italic" fill="#141210">Out</text>
+<text x="28" y="100" font-family="Didot,'Bodoni 72','Playfair Display',Georgia,serif" font-size="46" fill="#141210">the door</text>
+</svg>
+<p class="kicker">Version A: Editorial</p>
 <h1>Leaving the house with two under two</h1>
+<p class="dek">A tick-off guide. Starter items: change them to your own.</p>
 </header>
-<p class="small">Starter items: change them to your own.</p>
 <div class="bar" role="progressbar" aria-label="Packing progress" aria-valuemin="0" aria-valuenow="0"><i id="progress-bar"></i></div>
 <p id="progress-text" aria-live="polite">0 packed</p>
 <p id="save-notice" hidden>This page can't save on this device, so your ticks and notes will be lost when you close it.</p>
 
 <section data-section="nappy-bag">
+<p class="num" aria-hidden="true">01</p>
 <h2>Nappy bag</h2>
 <ul>
 <li class="row"><label class="item"><input type="checkbox" data-id="nappy-bag-0"><span class="txt">Nappies</span></label></li>
@@ -71,8 +82,8 @@ form.add button{background:#a8553a;color:#fff;border:0;border-radius:2px}
 <ul data-added="nappy-bag"></ul>
 <form class="add"><input type="text" aria-label="Add your own item to Nappy bag" placeholder="What do you always forget?" autocomplete="off"><button type="submit">Add</button></form>
 </section>
-
 <section data-section="pram">
+<p class="num" aria-hidden="true">02</p>
 <h2>Pram</h2>
 <ul>
 <li class="row"><label class="item"><input type="checkbox" data-id="pram-0"><span class="txt">Pram rain cover</span></label></li>
@@ -80,8 +91,8 @@ form.add button{background:#a8553a;color:#fff;border:0;border-radius:2px}
 <ul data-added="pram"></ul>
 <form class="add"><input type="text" aria-label="Add your own item to Pram" placeholder="What do you always forget?" autocomplete="off"><button type="submit">Add</button></form>
 </section>
-
 <section data-section="older-baby">
+<p class="num" aria-hidden="true">03</p>
 <h2>Older baby</h2>
 <ul>
 <li class="row"><label class="item"><input type="checkbox" data-id="older-baby-0"><span class="txt">Snacks</span></label></li>
@@ -90,8 +101,8 @@ form.add button{background:#a8553a;color:#fff;border:0;border-radius:2px}
 <ul data-added="older-baby"></ul>
 <form class="add"><input type="text" aria-label="Add your own item to Older baby" placeholder="What do you always forget?" autocomplete="off"><button type="submit">Add</button></form>
 </section>
-
 <section data-section="before-you-go">
+<p class="num" aria-hidden="true">04</p>
 <h2>Before you go</h2>
 <ul>
 <li class="row"><label class="item"><input type="checkbox" data-id="before-you-go-0"><span class="txt">Phone charger</span></label></li>
@@ -100,13 +111,14 @@ form.add button{background:#a8553a;color:#fff;border:0;border-radius:2px}
 <form class="add"><input type="text" aria-label="Add your own item to Before you go" placeholder="What do you always forget?" autocomplete="off"><button type="submit">Add</button></form>
 </section>
 <section>
+<p class="num" aria-hidden="true">05</p>
 <h2>Notes</h2>
-<label class="small" for="notes">Anything to remember</label>
+<label class="lab" for="notes">Anything to remember</label>
 <textarea id="notes" placeholder="What would you tell a friend?"></textarea>
 </section>
-<div class="nav"><button type="button" id="dl" class="dlb">Download</button><button type="button" id="print" class="dlb">Print / Save as PDF</button></div>
+<div class="nav"><button type="button" id="dl" class="line">Download</button><button type="button" id="print" class="line">Print / Save as PDF</button></div>
 <nav class="nav"><a href="index.html">All three looks</a><a href="studio.html?look=a">Add your content</a></nav>
-<p class="small">Prepared by Dr Liz London</p>
+<p class="foot small"><span>Prepared by Dr Liz London</span><span>Issue 01</span></p>
 </main>
 <script src="export.js"></script>
 <script src="guide.js"></script>

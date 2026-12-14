@@ -6,11 +6,14 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Add your content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.45}
-body[data-look=a]{--bg:#f6efe2;--ink:#3b2f27;--accent:#a8553a;--on:#fff;--card:#fffaf0;--line:#d9c8aa;--r:2px;--font:Georgia,'Times New Roman',serif;--head:Georgia,serif;--shadow:none}
+body[data-look=a]{--bg:#f8f5ee;--ink:#141210;--accent:#6b1f2a;--on:#f8f5ee;--card:transparent;--line:#141210;--r:0;--font:"Avenir Next",Avenir,"Helvetica Neue",Helvetica,Arial,sans-serif;--head:Didot,"Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;--shadow:none}
 body[data-look=b]{--bg:#fff;--ink:#111;--accent:#2b4bff;--on:#fff;--card:#ffd23f;--line:#111;--r:0;--font:system-ui,-apple-system,Arial,sans-serif;--head:system-ui,Arial,sans-serif;--shadow:4px 4px 0 #111}
 body[data-look=c]{--bg:#fdf4f9;--ink:#4a3b57;--accent:#8b5fbf;--on:#fff;--card:#fff;--line:#d9c6ee;--r:18px;--font:ui-rounded,'Trebuchet MS',system-ui,sans-serif;--head:'Bradley Hand','Segoe Print','Comic Sans MS',cursive;--shadow:0 4px 14px rgba(139,95,191,.12)}
 .wrap{max-width:600px;margin:0 auto;padding:20px 16px 48px}
@@ -48,12 +51,27 @@ a{color:var(--accent)}
 .nav a{display:inline-flex;align-items:center;min-height:48px;margin-right:12px}
 #save-notice{padding:12px;background:#fff6b8;color:#111;border-radius:var(--r);margin:12px 0}
 .nhs{font-size:14px;margin-top:14px}.nhs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 4px}
+body[data-look=a] h1{font-weight:400;font-size:52px;line-height:.98;letter-spacing:-.02em;margin:26px 0 10px}
+body[data-look=a] h2{font-weight:400;font-style:italic;font-size:30px;border-top:1px solid #141210;padding-top:12px;margin-top:40px}
+body[data-look=a] label.f{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:#5d564d}
+body[data-look=a] input[type=text],body[data-look=a] textarea,body[data-look=a] select{border:0;border-bottom:1px solid #141210;border-radius:0;padding-left:2px;padding-right:2px;background:transparent}
+body[data-look=a] ::placeholder{font-family:var(--head);font-style:italic;color:#8a8377}
+body[data-look=a] .btn,body[data-look=a] .seg button,body[data-look=a] .chip{border-radius:0;border-width:1px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+body[data-look=a] .chip{border-radius:0}
+body[data-look=a] .plan .area{border:0;border-top:1px solid var(--line);padding:10px 0}
+body[data-look=a] .card{border:0;border-top:1px solid var(--line);padding:14px 0}
+body[data-look=a] .sec{border:0;border-top:1px solid #cfc8b8;border-radius:0;padding:4px 0}
+body[data-look=a] .preview h3{font-weight:400;font-style:italic;font-size:22px}
+body[data-look=a] .draft{border-bottom:1px solid #e3dccb}
+.mast{display:none}
+body[data-look=a] .mast{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid #141210;padding-bottom:10px}
 @media print{body>.wrap>*:not(.preview):not(.nhs){display:none}.wrap{padding:0}body{background:#fff;color:#000}.preview .row,.counter{display:none}.card{border:0;box-shadow:none}.pitem input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:2px solid #000;border-radius:0}}
 .sec{border:2px solid var(--line);border-radius:var(--r);padding:10px;margin-top:10px}
 </style>
 </head>
 <body data-look="a">
 <main class="wrap">
+<div class="mast"><span>Two under two</span><span>Issue 01</span></div>
 <h1>Add your content</h1>
 <p class="small">Fill in a template in your own words. Nothing is written for you. Drafts save on this device as you type.</p>
 <p id="save-notice" hidden>This page can't save on this device, so drafts will be lost when you close it. Use Copy to keep your words.</p>
