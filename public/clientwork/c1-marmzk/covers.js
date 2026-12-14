@@ -253,6 +253,14 @@
     ctx.fillStyle = ink; ctx.font = tf(tl.size);
     tl.lines.forEach(function (l, i) { ctx.fillText(l, left, y + tl.ys[i]); });
     y += tl.height + (P.badge ? 44 : 18) * k;
+    if (spec.text) {
+      var tsz = 24 * k; var tlines = wrap(spec.text, tsz, cw, function (t, z) { ctx.font = '400 ' + z + 'px ' + T.sans; return ctx.measureText(t).width; });
+      if (tlines.length > 7) { tlines = tlines.slice(0, 7); tlines[6] = fitText(ctx, tlines[6] + '…', cw); }
+      ctx.fillStyle = ink; ctx.font = '400 ' + tsz + 'px ' + T.sans; ctx.textBaseline = 'alphabetic';
+      tlines.forEach(function (l, i) { ctx.fillText(l, left, y + 20 * k + i * tsz * 1.45); });
+      ctx.restore();
+      return;
+    }
     var items = spec.items || [], total = spec.total || items.length, done = 0;
     items.forEach(function (it) { if (it.done) done++; });
     if (spec.progress && total > 0) {
@@ -413,6 +421,7 @@
   /* opts: {title, label, look, getItems: function () {items:[{t,done}], total, progress}}. Builds the panel inside slot. */
   function panel(slot, o) {
     slot.textContent = '';
+    var getTitle = function () { return o.getTitle ? o.getTitle() : o.title; };
     var wrapEl = document.createElement('div'); wrapEl.className = 'covers-panel';
     wrapEl.style.cssText = 'border-top:1px solid currentColor;padding:14px 0;margin:14px 0';
     var inputCss = 'width:100%;min-height:48px;padding:8px 10px;font:inherit;font-size:16px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:0';
@@ -475,19 +484,21 @@
     chipSel.addEventListener('change', function () { render(); });
     var sub = field('cv-sub', 'Subtitle (optional)', "e.g. what's inside");
     var hd = field('cv-handle', 'Your handle (optional)', 'e.g. @yourname');
-    var cells = {};
+    var cells = {}, dls = [];
     [['post', 'Post cover (1080 x 1350)'], ['story', 'Story cover (1080 x 1920)']].forEach(function (k) {
       var c = document.createElement('canvas'); c.style.cssText = 'display:block;width:100%;max-width:340px;height:auto;margin:14px 0 6px;border:1px solid #ccc';
       c.setAttribute('role', 'img'); c.setAttribute('aria-label', k[1]);
       var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Download ' + k[0] + ' cover'; b.style.cssText = btnCss;
-      b.addEventListener('click', function () { download(c, window.LP23Export.slug(o.title) + '-' + k[0] + '.png'); });
+      b.addEventListener('click', function () { download(c, window.LP23Export.slug(getTitle()) + '-' + k[0] + '.png'); });
       var cap = document.createElement('p'); cap.textContent = k[1]; cap.style.cssText = 'margin:0;font-size:12px';
-      wrapEl.appendChild(cap); wrapEl.appendChild(c); wrapEl.appendChild(b); cells[k[0]] = c;
+      wrapEl.appendChild(cap); wrapEl.appendChild(c); wrapEl.appendChild(b); cells[k[0]] = c; dls.push(b);
     });
     function render() {
       var d = o.getItems ? o.getItems() : { items: [], total: 0, progress: true };
       var badge = badgeSel.value === '__own' ? own.value : badgeSel.value;
-      var spec = { title: o.title, subtitle: sub.value, handle: hd.value, label: o.label, photo: photo, badge: badge, chip: chipSel.value,
+      var ttl = String(getTitle() || '').trim();
+      dls.forEach(function (b) { b.disabled = !ttl; });
+      var spec = { title: ttl, text: o.getText ? o.getText() : '', subtitle: sub.value, handle: hd.value, label: o.label, photo: photo, badge: badge, chip: chipSel.value,
         items: d.items, total: d.total, progress: d.progress, doneCount: d.done };
       draw(cells.post, 'post', st.look, spec); draw(cells.story, 'story', st.look, spec);
     }
@@ -496,6 +507,7 @@
     slot.appendChild(wrapEl);
     var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     ready.then(render);
+    return { refresh: render };
   }
   window.LP23Covers = { layout: layout, layoutMum: layoutMum, plan: plan, draw: draw, panel: panel, badgeChoices: badgeChoices, readPhoto: readPhoto,
     SIZES: SIZES, STYLES: STYLES, STYLE_ORDER: STYLE_ORDER, BADGE_OPTIONS: BADGE_OPTIONS, CHIP_OPTIONS: CHIP_OPTIONS, MAX_TITLE_LINES: MAX_TITLE_LINES };

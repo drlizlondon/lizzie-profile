@@ -505,3 +505,33 @@ test('Outings: going out is one tap (no field before it); "Where to?" lives in t
   assert.match(go, /begin\(state, today\(\), ''\)/);
   assert.match(go.slice(go.indexOf('if (cur)')), /o-where/);
 });
+
+test('LP-23c: Cover is a studio type; picker lists saved pieces, sample and Just a title', () => {
+  const s = read('studio.js');
+  assert.match(s, /'Cover'/);
+  assert.match(s, /Make a cover for…/);
+  assert.match(s, /'Just a title'/);
+  assert.match(s, /Leaving the house with two under two/);
+  assert.match(s, /piecesList\(\)\.concat\(\[\{ v: 'sample'/);
+  assert.match(s, /look: S\.look/);
+  const h = read('studio.html');
+  assert.ok(h.indexOf('id="tabs"') < h.indexOf('id="plan"'));
+  assert.ok(h.indexOf('id="tabs"') > h.indexOf('id="looks"'));
+});
+
+test('LP-23c: a Threads post cover shows the post text; blank title disables download', () => {
+  const s = read('studio.js'), c = read('covers.js');
+  assert.match(s, /p\.d\.type !== 'post'\) return ''/);
+  assert.match(s, /\['hook', 'moment', 'learned', 'question'\]\.forEach\(function \(k\) \{ var v = String\(p\.d\.fields/);
+  assert.match(c, /if \(spec\.text\)/);
+  assert.match(c, /b\.disabled = !ttl/);
+  assert.match(s, /var coverMode = false, coverPick = 'blank', coverTitle = ''/);
+});
+
+test('LP-23c: new cover code makes no network calls and no remote URLs', () => {
+  for (const f of ['studio.js', 'covers.js']) {
+    const src = read(f);
+    assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|WebSocket|https?:\/\//.test(src), f);
+  }
+  for (const p of PAGES) assert.ok(read(p).includes('<base href="/clientwork/c1-marmzk/">'), p);
+});

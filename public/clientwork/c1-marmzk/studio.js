@@ -23,6 +23,9 @@
       ['skip', 'What I would skip', 'area', 'What would you skip next time?'],
       ['takeaway', 'One-line takeaway', 'text', 'If they remember one line, what is it?'] ] }
   };
+  var SAMPLE = { title: 'Leaving the house with two under two', label: 'Guide', progress: true,
+    items: ['Nappies', 'Wipes', 'Change of clothes', 'Muslin', 'Pram rain cover', 'Snacks', 'Water', 'Phone charger'] };
+  var coverMode = false, coverPick = 'blank', coverTitle = '', coverApi = null;
   var S = { look: 'a', plan: {}, drafts: [], cur: null };
   var canSave = true;
   try {
@@ -79,7 +82,7 @@
     [['a', 'Editorial'], ['b', 'Bold'], ['c', 'Soft'], ['d', 'Mum life']].forEach(function (p) {
       var b = el('button', null, p[1]); b.type = 'button';
       b.setAttribute('aria-pressed', S.look === p[0] ? 'true' : 'false');
-      b.addEventListener('click', function () { S.look = p[0]; save(); renderLooks(); });
+      b.addEventListener('click', function () { S.look = p[0]; save(); renderLooks(); if (coverMode) renderCoverMode(); });
       box.appendChild(b);
     });
   }
@@ -124,10 +127,77 @@
     FORMATS.forEach(function (f) {
       var b = el('button', null, TEMPLATES[f[0]].name); b.type = 'button';
       b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', cur.type === f[0] ? 'true' : 'false');
-      b.addEventListener('click', function () { cur.type = f[0]; renderTabs(); renderForm(); update(); persist(); });
+      b.setAttribute('aria-selected', !coverMode && cur.type === f[0] ? 'true' : 'false');
+      b.addEventListener('click', function () { coverMode = false; cur.type = f[0]; renderAll(); persist(); });
       box.appendChild(b);
     });
+    var cb = el('button', null, 'Cover'); cb.type = 'button'; cb.id = 'tab-cover';
+    cb.setAttribute('role', 'tab'); cb.setAttribute('aria-selected', coverMode ? 'true' : 'false');
+    cb.addEventListener('click', function () { coverMode = true; renderAll(); });
+    box.appendChild(cb);
+  }
+  /* Cover: pieces she has saved, the sample guide, or just a title. */
+  function pieceTitle(d) { return String(d.fields.title || '').trim() || String(d.fields.hook || '').trim(); }
+  function piecesList() {
+    var out = [];
+    S.drafts.forEach(function (d, ix) { var t = pieceTitle(d); if (t) out.push({ v: 'd' + ix, t: t.length > 50 ? t.slice(0, 49) + '…' : t, d: d }); });
+    return out;
+  }
+  function pickedPiece() {
+    if (coverPick === 'sample') return { kind: 'sample' };
+    var m = /^d(\d+)$/.exec(coverPick);
+    if (m && S.drafts[Number(m[1])]) return { kind: 'draft', d: S.drafts[Number(m[1])] };
+    return { kind: 'blank' };
+  }
+  function coverData() {
+    var p = pickedPiece();
+    if (p.kind === 'sample') return { items: SAMPLE.items.map(function (x) { return { t: x, done: false }; }), total: SAMPLE.items.length, done: 0, progress: true };
+    if (p.kind === 'draft' && p.d.type === 'checklist') {
+      var items = [];
+      p.d.sections.forEach(function (s) { lines(s.items).forEach(function (x) { items.push({ t: x, done: false }); }); });
+      return { items: items, total: items.length, done: 0, progress: true };
+    }
+    if (p.kind === 'draft' && p.d.type === 'guide') {
+      var st = lines(p.d.fields.steps).map(function (x) { return { t: x, done: false }; });
+      return { items: st, total: st.length, done: 0, progress: false };
+    }
+    return { items: [], total: 0, done: 0, progress: false };
+  }
+  function coverText() {
+    var p = pickedPiece();
+    if (p.kind !== 'draft' || p.d.type !== 'post') return '';
+    var b = [];
+    ['hook', 'moment', 'learned', 'question'].forEach(function (k) { var v = String(p.d.fields[k] || '').trim(); if (v) b.push(v); });
+    return b.join('\n\n');
+  }
+  function coverLabel() {
+    var p = pickedPiece();
+    return p.kind === 'sample' ? SAMPLE.label : p.kind === 'draft' ? TEMPLATES[p.d.type].name : 'Cover';
+  }
+  function renderCoverMode() {
+    var box = $('form'); box.textContent = '';
+    var l = el('label', 'f', 'Make a cover for…'); l.setAttribute('for', 'cv-piece'); box.appendChild(l);
+    var sel = el('select'); sel.id = 'cv-piece';
+    var opts = piecesList().concat([{ v: 'sample', t: SAMPLE.title + ' (sample guide)' }, { v: 'blank', t: 'Just a title' }]);
+    opts.forEach(function (o) { var op = el('option', null, o.t); op.value = o.v; sel.appendChild(op); });
+    if (!opts.some(function (o) { return o.v === coverPick; })) coverPick = 'blank';
+    sel.value = coverPick;
+    box.appendChild(sel);
+    var l2 = el('label', 'f', 'Cover title'); l2.setAttribute('for', 'cv-title'); box.appendChild(l2);
+    var ti = el('input'); ti.type = 'text'; ti.id = 'cv-title'; ti.placeholder = 'What is the cover called?'; ti.value = coverTitle; box.appendChild(ti);
+    function build() {
+      $('covers-slot').textContent = '';
+      coverApi = window.LP23Covers.panel($('covers-slot'), { getTitle: function () { return coverTitle; }, label: coverLabel(), look: S.look,
+        getItems: coverData, getText: coverText });
+    }
+    sel.addEventListener('change', function () {
+      coverPick = sel.value;
+      var p = pickedPiece();
+      coverTitle = p.kind === 'sample' ? SAMPLE.title : p.kind === 'draft' ? pieceTitle(p.d) : '';
+      ti.value = coverTitle; build();
+    });
+    ti.addEventListener('input', function () { coverTitle = ti.value; if (coverApi) coverApi.refresh(); });
+    build();
   }
   /* form */
   function renderForm() {
@@ -189,6 +259,7 @@
     return out.join('\n\n');
   }
   function update() {
+    if (coverMode) return;
     var pv = $('preview'); pv.textContent = '';
     var txt = asText();
     var cnt = $('counter'), cp = $('copy');
@@ -330,7 +401,7 @@
       var t = (d.fields.title || '').trim() || 'Untitled draft';
       row.appendChild(el('span', 't', t + ' (' + TEMPLATES[d.type].name + ')'));
       var open = el('button', 'btn alt', 'Open'); open.type = 'button';
-      open.addEventListener('click', function () { cur = d; S.cur = d.id; save(); renderAll(); window.scrollTo(0, 0); });
+      open.addEventListener('click', function () { coverMode = false; cur = d; S.cur = d.id; save(); renderAll(); window.scrollTo(0, 0); });
       var del = el('button', 'btn alt', 'Delete'); del.type = 'button';
       var armed = false, timer = null;
       del.addEventListener('click', function () {
@@ -343,7 +414,12 @@
       row.appendChild(open); row.appendChild(del); box.appendChild(row);
     });
   }
-  $('new').addEventListener('click', function () { cur = blank(cur.type); S.cur = null; save(); renderAll(); });
-  function renderAll() { renderLooks(); renderPlan(); renderPicker(); renderTabs(); renderForm(); update(); renderDrafts(); }
+  $('new').addEventListener('click', function () { coverMode = false; cur = blank(cur.type); S.cur = null; save(); renderAll(); });
+  function renderAll() {
+    renderLooks(); renderPlan(); renderPicker(); renderTabs();
+    $('pick').hidden = coverMode; $('preview-card').hidden = coverMode;
+    if (coverMode) { renderCoverMode(); } else { renderForm(); update(); }
+    renderDrafts();
+  }
   renderAll();
 })();

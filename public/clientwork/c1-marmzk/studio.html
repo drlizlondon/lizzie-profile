@@ -83,22 +83,24 @@ body[data-look=a] .mast{display:flex;justify-content:space-between;font-size:11p
 <p id="save-notice" hidden>This page can't save on this device, so drafts will be lost when you close it. Use Copy to keep your words.</p>
 <div class="seg" id="looks" role="group" aria-label="Look"></div>
 
+<h2>What are you making?</h2>
+<div class="seg" id="tabs" role="tablist" aria-label="What are you making?"></div>
+<div id="form"></div>
+
 <h2>Your content plan</h2>
 <p class="small">Tap a format when you have made it.</p>
 <div class="plan" id="plan"></div>
 
+<div id="pick">
 <h2>Start from your list</h2>
 <label class="f" for="area">Area</label>
 <select id="area"></select>
 <label class="f" for="sub">Topic</label>
 <select id="sub"></select>
 <p class="small">Picking a topic fills the title box only.</p>
+</div>
 
-<h2>Template</h2>
-<div class="seg" id="tabs" role="tablist" aria-label="Template"></div>
-<div id="form"></div>
-
-<div class="card preview" aria-live="polite">
+<div class="card preview" id="preview-card" aria-live="polite">
 <div id="preview"></div>
 <p class="counter" id="counter" hidden></p>
 <div class="row"><button class="btn" id="copy" type="button">Copy</button><button class="btn alt" id="dl" type="button">Download</button><button class="btn alt" id="print" type="button">Print / Save as PDF</button><button class="btn alt" id="covers" type="button">Make covers</button><button class="btn alt" id="dlposts" type="button">Download all my posts</button><span id="copied" class="small" role="status"></span></div>
