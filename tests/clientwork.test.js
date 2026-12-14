@@ -309,3 +309,184 @@ test('Base href: every page pins relative links to the folder (clean-URL redirec
     assert.match(head, /<base href="\/clientwork\/c1-marmzk\/">/, `${f} lacks <base href>`);
   }
 });
+
+// ---- LP-23b: day by day (outings) ----
+const O = () => load('outings.js').LP23Outings;
+const freshState = () => ({ ticks: {}, added: {}, notes: '', outings: [] });
+
+test('Outings: starting one clears ticks but keeps her added items and notes', () => {
+  const o = O();
+  const s = freshState();
+  s.ticks = { 'pram-0': true, 'nappy-bag-1': true };
+  s.added = { pram: ['hat'] };
+  s.notes = 'remember the blue blanket';
+  const r = o.begin(s, '2026-12-14', '');
+  assert.equal(r.created, true);
+  assert.deepEqual({ ...s.ticks }, {});
+  assert.deepEqual(JSON.parse(JSON.stringify(s.added)), { pram: ['hat'] });
+  assert.equal(s.notes, 'remember the blue blanket');
+  assert.equal(s.outings.length, 1);
+  assert.equal(s.outings[0].where, '');
+  assert.equal(s.outings[0].rating, null);
+});
+
+test('Outings: a second tap the same day shows the outing in progress, no duplicate, ticks kept', () => {
+  const o = O();
+  const s = freshState();
+  o.begin(s, '2026-12-14', 'Park');
+  s.ticks = { 'pram-0': true };
+  const again = o.begin(s, '2026-12-14', 'Shops');
+  assert.equal(again.created, false);
+  assert.equal(s.outings.length, 1);
+  assert.equal(s.outings[0].where, 'Park');
+  assert.deepEqual({ ...s.ticks }, { 'pram-0': true });
+  // once rated, going out again the same day is a new outing with a distinct id
+  o.rate(s, s.outings[0].id, 'ok');
+  const third = o.begin(s, '2026-12-14', '');
+  assert.equal(third.created, true);
+  assert.equal(new Set(s.outings.map((x) => x.id)).size, 2);
+});
+
+test('Outings: ticked items are remembered on the outing in progress only', () => {
+  const o = O();
+  const s = freshState();
+  assert.equal(o.setTicked(s, '2026-12-14', ['a']), null);
+  o.begin(s, '2026-12-14', '');
+  o.setTicked(s, '2026-12-14', ['nappy-bag-0', 'pram-0']);
+  assert.deepEqual([...s.outings[0].ticked], ['nappy-bag-0', 'pram-0']);
+});
+
+test('Outings: rating and "forgot" add the item to her list; empty input adds nothing (G1)', () => {
+  const o = O();
+  const s = freshState();
+  o.begin(s, '2026-12-14', '');
+  const id = s.outings[0].id;
+  assert.equal(o.rate(s, id, 'small'), true);
+  assert.equal(o.rate(s, id, 'great'), false);
+  assert.equal(s.outings[0].rating, 'small');
+  assert.equal(o.forget(s, id, '   ', 'before-you-go', []), 'empty');
+  assert.deepEqual([...s.outings[0].forgot], []);
+  assert.equal(o.forget(s, id, ' Muslin ', 'before-you-go', ['Phone charger']), 'added');
+  assert.deepEqual(JSON.parse(JSON.stringify(s.added)), { 'before-you-go': ['Muslin'] });
+  assert.deepEqual([...s.outings[0].forgot], ['Muslin']);
+  // already on that list: not added twice, but still counted as forgotten
+  assert.equal(o.forget(s, id, 'muslin', 'before-you-go', []), 'exists');
+  assert.equal(s.added['before-you-go'].length, 1);
+  assert.equal(s.outings[0].forgot.length, 2);
+  assert.equal(o.forget(s, id, 'Phone charger', 'before-you-go', ['Phone charger']), 'exists');
+});
+
+test('Outings: summary counts come only from her ratings; empty state has no numbers', () => {
+  const o = O();
+  const s = freshState();
+  assert.deepEqual(JSON.parse(JSON.stringify(o.stats(s))), { dots: [], rated: 0, ok: 0, forgotten: [] });
+  const add = (date, rating) => { o.begin(s, date, ''); o.rate(s, s.outings[s.outings.length - 1].id, rating); };
+  add('2026-12-01', 'ok'); add('2026-12-02', 'small'); add('2026-12-03', 'ok'); add('2026-12-04', 'skipped');
+  o.begin(s, '2026-12-05', '');
+  const st = o.stats(s);
+  assert.equal(st.dots.length, 5);
+  assert.equal(st.rated, 3);
+  assert.equal(st.ok, 2);
+});
+
+test('Outings: the dots show the last 14, and the summary only counts those', () => {
+  const o = O();
+  const s = freshState();
+  for (let d = 1; d <= 20; d++) {
+    o.begin(s, '2026-11-' + String(d).padStart(2, '0'), '');
+    o.rate(s, s.outings[s.outings.length - 1].id, d <= 6 ? 'important' : 'ok');
+  }
+  const st = o.stats(s);
+  assert.equal(st.dots.length, 14);
+  assert.equal(st.rated, 14);
+  assert.equal(st.ok, 14);
+});
+
+test('Outings: most often forgotten is by count, up to 3, from what she typed', () => {
+  const o = O();
+  const s = freshState();
+  const out = (date, ...things) => {
+    o.begin(s, date, ''); const id = s.outings[s.outings.length - 1].id;
+    o.rate(s, id, 'small'); things.forEach((t) => o.forget(s, id, t, 'before-you-go', []));
+  };
+  out('2026-12-01', 'Muslin', 'Hat');
+  out('2026-12-02', 'muslin', 'Dummy');
+  out('2026-12-03', 'Muslin', 'Dummy', 'Keys', 'Sunscreen');
+  const f = JSON.parse(JSON.stringify(o.stats(s).forgotten));
+  assert.deepEqual(f, [{ name: 'Muslin', count: 3 }, { name: 'Dummy', count: 2 }, { name: 'Hat', count: 1 }]);
+});
+
+test('Outings: capped at 200, oldest dropped', () => {
+  const o = O();
+  const s = freshState();
+  for (let i = 0; i < 205; i++) {
+    const d = new Date(2026, 0, 1 + i);
+    o.begin(s, o.isoDate(d), '');
+    o.rate(s, s.outings[s.outings.length - 1].id, 'ok');
+  }
+  assert.equal(s.outings.length, 200);
+  assert.equal(s.outings[0].date, o.isoDate(new Date(2026, 0, 6)));
+});
+
+test('Outings: the card is for the oldest unrated earlier outing, else today; labels read like Mon 14 Dec', () => {
+  const o = O();
+  const s = freshState();
+  o.begin(s, '2026-12-12', '');
+  o.begin(s, '2026-12-14', '');
+  assert.equal(o.pending(s, '2026-12-14').date, '2026-12-12');
+  o.rate(s, s.outings[0].id, 'skipped');
+  assert.equal(o.pending(s, '2026-12-14').date, '2026-12-14');
+  assert.equal(o.label('2026-12-14'), 'Mon 14 Dec');
+  assert.equal(o.label('nonsense'), '');
+});
+
+test('Outings: old saved data without outings still loads (migration)', () => {
+  const o = O();
+  const old = { ticks: { 'pram-0': true }, added: { pram: ['hat'] }, notes: 'n' };
+  const s = o.norm(JSON.parse(JSON.stringify(old)));
+  assert.deepEqual([...s.outings], []);
+  assert.deepEqual({ ...s.ticks }, { 'pram-0': true });
+  const junk = o.norm({ outings: [{ id: 5 }, null, 'x', { id: 'a', date: '2026-12-01', where: '', ticked: [], forgot: [], rating: null }] });
+  assert.equal(junk.outings.length, 1);
+});
+
+test('Backup: outings round trip; guides saved before day-by-day still restore; bad outings rejected', () => {
+  const B = load('backup.js').LP23Backup;
+  const outing = { id: '2026-12-14-1', date: '2026-12-14', where: 'Park', ticked: ['pram-0'], rating: 'small', forgot: ['Muslin'] };
+  const g = { ticks: { 'pram-0': true }, added: { 'before-you-go': ['Muslin'] }, notes: '', outings: [outing, { ...outing, id: 'x', rating: null, forgot: [] }] };
+  const st = fakeStorage({ 'lp23-studio': JSON.stringify(SAMPLE_STUDIO), 'lp23-guide-d': JSON.stringify(g) });
+  const file = JSON.stringify(B.build(SAMPLE_STUDIO, B.collect(st)));
+  st.clear();
+  const r = B.parse(file, 7);
+  assert.ok(r.data, r.error);
+  assert.equal(B.apply(r.data, st), true);
+  assert.deepEqual(JSON.parse(st.getItem('lp23-guide-d')), g);
+  // old backup shape (no outings) restores
+  assert.ok(B.parse(JSON.stringify(B.build(SAMPLE_STUDIO, { b: SAMPLE_GUIDE })), 7).data);
+  const mk = (mut) => { const c = JSON.parse(JSON.stringify(g)); mut(c.outings[0]); return JSON.stringify(B.build(SAMPLE_STUDIO, { d: c })); };
+  for (const bad of [
+    mk((o) => { o.rating = 'great'; }), mk((o) => { o.date = 'yesterday'; }), mk((o) => { o.forgot = 'Muslin'; }),
+    mk((o) => { o.id = 7; }), mk((o) => { o.ticked = [1]; }),
+  ]) assert.ok(B.parse(bad, 7).error);
+  const tooMany = JSON.parse(JSON.stringify(g)); tooMany.outings = Array.from({ length: 201 }, (_, i) => ({ ...outing, id: 'o' + i }));
+  assert.ok(B.parse(JSON.stringify(B.build(SAMPLE_STUDIO, { d: tooMany })), 7).error);
+});
+
+test('Outings: every guide page loads outings.js before guide.js; downloads carry the same code, offline', () => {
+  for (const f of ['version-a.html', 'version-b.html', 'version-c.html', 'version-d.html']) {
+    const h = read(f);
+    assert.ok(h.indexOf('src="outings.js"') > 0 && h.indexOf('src="outings.js"') < h.indexOf('src="guide.js"'), f);
+    assert.match(h, /\.outings\{--o-accent/, f + ' styles the outings in its own look');
+  }
+  const win = load('outings.js');
+  const E = load('export.js').LP23Export;
+  const ctx = { window: win, document: {}, URL, Blob };
+  vm.createContext(ctx); vm.runInContext(read('export.js'), ctx);
+  const html = ctx.window.LP23Export.build({ title: 'Leaving the house', look: 'd', sections: [{ name: 'Before you go', items: ['Phone charger'] }], outings: true });
+  assert.ok(html.includes('data-s="before-you-go"') && html.includes('id="outings"') && html.includes('Going out today'));
+  assert.ok(!/<link|<img|@import|url\(|src=|https?:/i.test(html), 'download is self-contained');
+  const script = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
+  assert.doesNotThrow(() => new vm.Script(script));
+  // a download without the flag is unchanged
+  assert.ok(!E.build({ title: 'x', look: 'a', sections: [] }).includes('Going out today'));
+});

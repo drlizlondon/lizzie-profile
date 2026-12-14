@@ -17,7 +17,16 @@
       Number.isInteger(d.area) && d.area >= 0 && d.area < nAreas && strings(d.fields) &&
       Array.isArray(d.sections) && d.sections.every(function (s) { return isObj(s) && typeof s.name === 'string' && typeof s.items === 'string'; });
   }
+  var RATED = ['ok', 'small', 'important', 'skipped'];
+  function strList(a) { return Array.isArray(a) && a.every(function (x) { return typeof x === 'string'; }); }
+  function outingOk(o) {
+    return isObj(o) && typeof o.id === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(o.date) && typeof o.where === 'string' &&
+      strList(o.ticked) && strList(o.forgot) && (o.rating === null || RATED.indexOf(o.rating) >= 0);
+  }
+  /* outings are optional: backups made before day-by-day have none */
+  function outingsOk(a) { return a === undefined || (Array.isArray(a) && a.length <= 200 && a.every(outingOk)); }
   function guideOk(g) {
+    if (!isObj(g) || !outingsOk(g.outings)) return false;
     return isObj(g) && isObj(g.ticks) && Object.keys(g.ticks).every(function (k) { return g.ticks[k] === true; }) &&
       isObj(g.added) && Object.keys(g.added).every(function (k) { return Array.isArray(g.added[k]) && g.added[k].every(function (x) { return typeof x === 'string'; }); }) &&
       typeof g.notes === 'string';

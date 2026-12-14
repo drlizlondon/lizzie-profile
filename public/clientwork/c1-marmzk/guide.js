@@ -4,12 +4,13 @@
   var root = document.querySelector('[data-guide]');
   if (!root) return;
   var KEY = 'lp23-guide-' + root.getAttribute('data-guide');
-  var state = { ticks: {}, added: {}, notes: '' };
+  var state = { ticks: {}, added: {}, notes: '', outings: [] };
   var canSave = true;
   try {
     var raw = window.localStorage.getItem(KEY);
     if (raw) state = Object.assign(state, JSON.parse(raw));
   } catch { canSave = false; }
+  if (window.LP23Outings) window.LP23Outings.norm(state);
   var notice = document.getElementById('save-notice');
   function save() {
     if (!canSave) return;
@@ -89,8 +90,41 @@
       if (t.checked) state.ticks[t.getAttribute('data-id')] = true;
       else delete state.ticks[t.getAttribute('data-id')];
       save(); progress();
+      if (outingsUi) outingsUi.onTick();
     }
   });
+  var outingsUi = null;
+  function tickedIds() {
+    var ids = [];
+    root.querySelectorAll('input[type=checkbox][data-id]').forEach(function (b) { if (b.checked) ids.push(b.getAttribute('data-id')); });
+    return ids;
+  }
+  if (window.LP23Outings) {
+    var holder = document.createElement('div');
+    var firstSec = root.querySelector('[data-section]');
+    firstSec.parentNode.insertBefore(holder, firstSec);
+    var panelHolder = document.createElement('div');
+    var nb = document.getElementById('notes');
+    while (nb && nb.parentNode !== root) nb = nb.parentNode;
+    root.insertBefore(panelHolder, nb || null);
+    outingsUi = window.LP23Outings.ui({
+      mount: holder, mountPanel: panelHolder, state: state, save: save,
+      sections: function () {
+        return Array.prototype.map.call(root.querySelectorAll('[data-section]'), function (sec) {
+          return { id: sec.getAttribute('data-section'), name: sec.querySelector('h2').textContent, starters: function () {
+            return Array.prototype.map.call(sec.querySelectorAll('.txt'), function (t) { return t.textContent; });
+          } };
+        });
+      },
+      ticked: tickedIds,
+      clearTicks: function () {
+        state.ticks = {};
+        root.querySelectorAll('input[type=checkbox][data-id]').forEach(function (b) { b.checked = false; });
+        progress();
+      },
+      refreshSection: function (sid) { renderAdded(sid); progress(); }
+    });
+  }
   var notes = document.getElementById('notes');
   notes.value = state.notes || '';
   notes.addEventListener('input', function () { state.notes = notes.value; save(); });
@@ -113,6 +147,6 @@
     var title = root.querySelector('h1').textContent;
     var look = root.getAttribute('data-guide');
     window.LP23Export.download(window.LP23Export.slug(title) + '.html', 'text/html',
-      window.LP23Export.build({ title: title, look: look, sections: secs, nhs: false }));
+      window.LP23Export.build({ title: title, look: look, sections: secs, nhs: false, outings: true }));
   });
 })();
