@@ -34,6 +34,9 @@
     ] },
     { "source": "/ohchristmasinvite", "headers": [
       { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+    ] },
+    { "source": "/clientwork/(.*)", "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
     ] }
   ]
 }
