@@ -96,6 +96,8 @@
   notes.addEventListener('input', function () { state.notes = notes.value; save(); });
   progress();
   var dl = document.getElementById('dl'), pr = document.getElementById('print');
+  var mine = document.getElementById('mine');
+  if (mine) mine.addEventListener('click', function () { window.LP23Look.choose(root.getAttribute('data-guide'), document.getElementById('mylook-slot')); });
   if (pr) pr.addEventListener('click', function () { window.print(); });
   if (dl) dl.addEventListener('click', function () {
     var secs = [];

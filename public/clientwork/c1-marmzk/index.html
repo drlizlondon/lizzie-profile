@@ -17,7 +17,10 @@ body{margin:0;overflow-x:hidden;background:#f8f5ee;color:#141210;font-family:"Av
 .mast{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid #141210;padding-bottom:10px}
 h1{font-family:Didot,"Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;font-weight:400;font-size:64px;line-height:.96;letter-spacing:-.02em;margin:30px 0 16px}
 .dek{font-family:Didot,"Bodoni 72","Playfair Display",Georgia,serif;font-style:italic;font-size:19px;color:#4a443d;margin:0 0 8px}
-.look{display:block;text-decoration:none;color:inherit;margin-top:40px;border-top:1px solid #141210;padding-top:14px}
+.look{margin-top:40px;border-top:1px solid #141210;padding-top:14px}.lk{display:block;text-decoration:none;color:inherit}
+.badge{margin-left:12px;font:11px "Avenir Next",Avenir,Helvetica,Arial,sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#f8f5ee;background:#6b1f2a;padding:4px 8px;vertical-align:middle}
+.act{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.mine{min-height:48px;padding:0 18px;border:1px solid #141210;border-radius:0;background:transparent;color:#141210;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
 .num{font-size:11px;letter-spacing:.24em;color:#6b1f2a;margin:0}
 .look h2{font-family:Didot,"Bodoni 72","Playfair Display",Georgia,serif;font-weight:400;font-style:italic;font-size:30px;line-height:1.1;margin:4px 0 2px}
 .look .s{font-size:13px;color:#5d564d;margin:0 0 16px}
@@ -32,17 +35,43 @@ h1{font-family:Didot,"Bodoni 72","Playfair Display",Georgia,"Times New Roman",se
 <body>
 <main class="wrap">
 <div class="mast"><span>Two under two</span><span>Issue 01</span></div>
-<h1>Pick a look</h1>
-<p class="dek">One sample guide, "Leaving the house with two under two", in three looks. Open each, tick things off, then choose the one that feels like you.</p>
-<a class="look" href="version-a.html"><p class="num">A</p><h2>Editorial</h2><p class="s">Ivory, high-contrast serif, hairline rules</p>
-<div class="mini" aria-hidden="true"><iframe src="version-a.html" title="" tabindex="-1" loading="lazy"></iframe></div><span class="more">Open this look</span></a>
-<a class="look" href="version-b.html"><p class="num">B</p><h2>Bold modern</h2><p class="s">Strong colour blocks, big type</p>
-<div class="mini" aria-hidden="true"><iframe src="version-b.html" title="" tabindex="-1" loading="lazy"></iframe></div><span class="more">Open this look</span></a>
-<a class="look" href="version-c.html"><p class="num">C</p><h2>Soft and friendly</h2><p class="s">Pastel, rounded, handwritten touches</p>
-<div class="mini" aria-hidden="true"><iframe src="version-c.html" title="" tabindex="-1" loading="lazy"></iframe></div><span class="more">Open this look</span></a>
+<!-- WELCOME WORDING: draft for Lizzie to approve. Edit only here. -->
+<section class="welcome" id="welcome">
+<h1>Your content kit.</h1>
+<p class="dek">1. Pick the look you love. 2. Add your content, one piece at a time. Everything saves on this phone.</p>
+</section>
+<div class="look" data-look="a">
+<a class="lk" href="version-a.html"><h2>Editorial<span class="badge" hidden>Your look</span></h2><p class="s">Ivory, high-contrast serif, hairline rules</p>
+<div class="mini" aria-hidden="true"><iframe src="version-a.html" title="" tabindex="-1" loading="lazy"></iframe></div></a>
+<div class="act"><a class="more" href="version-a.html">Open this look</a><button type="button" class="mine">This is my look</button></div>
+</div>
+<div class="look" data-look="b">
+<a class="lk" href="version-b.html"><h2>Bold modern<span class="badge" hidden>Your look</span></h2><p class="s">Strong colour blocks, big type</p>
+<div class="mini" aria-hidden="true"><iframe src="version-b.html" title="" tabindex="-1" loading="lazy"></iframe></div></a>
+<div class="act"><a class="more" href="version-b.html">Open this look</a><button type="button" class="mine">This is my look</button></div>
+</div>
+<div class="look" data-look="c">
+<a class="lk" href="version-c.html"><h2>Soft and friendly<span class="badge" hidden>Your look</span></h2><p class="s">Pastel, rounded, handwritten touches</p>
+<div class="mini" aria-hidden="true"><iframe src="version-c.html" title="" tabindex="-1" loading="lazy"></iframe></div></a>
+<div class="act"><a class="more" href="version-c.html">Open this look</a><button type="button" class="mine">This is my look</button></div>
+</div>
 <a class="go" href="studio.html">Add your content</a>
 <p class="small">Starter items in the sample are plain everyday ones. Change them to your own.</p>
 <p class="small foot">Prepared by Dr Liz London</p>
 </main>
+<script src="look.js"></script>
+<script>
+(function () {
+  var L = window.LP23Look;
+  function mark() {
+    var st = L.store(), pk = st ? L.picked(st) : null;
+    document.querySelectorAll('.look').forEach(function (c) { c.querySelector('.badge').hidden = c.getAttribute('data-look') !== pk; });
+  }
+  document.querySelectorAll('.look').forEach(function (c) {
+    c.querySelector('.mine').addEventListener('click', function () { L.choose(c.getAttribute('data-look'), c); mark(); });
+  });
+  mark();
+})();
+</script>
 </body>
 </html>

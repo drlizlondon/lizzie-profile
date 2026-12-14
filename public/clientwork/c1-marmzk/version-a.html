@@ -19,7 +19,7 @@ input,textarea,button{font:inherit;font-size:16px}
 .cover{padding:28px 0 8px}
 .frame{display:block;width:100%;height:auto;margin-bottom:26px}
 .kicker{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6b1f2a;margin:0 0 12px}
-h1{font-family:Didot,"Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;font-weight:400;font-size:56px;line-height:.98;letter-spacing:-.02em;margin:0 0 18px}
+h1{text-wrap:balance;font-family:Didot,"Bodoni 72","Playfair Display",Georgia,"Times New Roman",serif;font-weight:400;font-size:56px;line-height:.98;letter-spacing:-.02em;margin:0 0 18px}
 .dek{font-family:Didot,"Bodoni 72","Playfair Display",Georgia,serif;font-style:italic;font-size:19px;margin:0 0 26px;color:#4a443d}
 .small{font-size:12px;letter-spacing:.04em;color:#5d564d}
 .bar{height:1px;background:#cfc8b8;position:relative}
@@ -56,14 +56,13 @@ label.lab{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5d5
 <rect x="1" y="1" width="398" height="188" fill="none" stroke="#141210" stroke-width=".8"/>
 <rect x="10" y="10" width="380" height="170" fill="none" stroke="#6b1f2a" stroke-width=".5"/>
 <g fill="none" stroke="#6b1f2a" stroke-width=".6">
-<circle cx="270" cy="95" r="20"/><circle cx="270" cy="95" r="36"/><circle cx="270" cy="95" r="52"/><circle cx="270" cy="95" r="68"/><circle cx="270" cy="95" r="84"/>
+<circle cx="312" cy="95" r="14"/><circle cx="312" cy="95" r="28"/><circle cx="312" cy="95" r="42"/><circle cx="312" cy="95" r="56"/><circle cx="312" cy="95" r="70"/>
 </g>
 <g fill="none" stroke="#141210" stroke-width=".6"><path d="M10 150 C90 120 150 170 240 130 S350 120 390 100"/><path d="M10 160 C90 130 150 180 240 140 S350 130 390 110"/></g>
 <text x="28" y="60" font-family="Didot,'Bodoni 72','Playfair Display',Georgia,serif" font-size="46" font-style="italic" fill="#141210">Out</text>
 <text x="28" y="100" font-family="Didot,'Bodoni 72','Playfair Display',Georgia,serif" font-size="46" fill="#141210">the door</text>
 </svg>
-<p class="kicker">Version A: Editorial</p>
-<h1>Leaving the house with two under two</h1>
+<h1>Leaving the house with two under&nbsp;two</h1>
 <p class="dek">A tick-off guide. Starter items: change them to your own.</p>
 </header>
 <div class="bar" role="progressbar" aria-label="Packing progress" aria-valuemin="0" aria-valuenow="0"><i id="progress-bar"></i></div>
@@ -116,11 +115,13 @@ label.lab{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5d5
 <label class="lab" for="notes">Anything to remember</label>
 <textarea id="notes" placeholder="What would you tell a friend?"></textarea>
 </section>
-<div class="nav"><button type="button" id="dl" class="line">Download</button><button type="button" id="print" class="line">Print / Save as PDF</button></div>
+<div class="nav"><button type="button" id="dl" class="line">Download</button><button type="button" id="print" class="line">Print / Save as PDF</button><button type="button" id="mine" class="line">This is my look</button></div>
+<div id="mylook-slot"></div>
 <nav class="nav"><a href="index.html">All three looks</a><a href="studio.html?look=a">Add your content</a></nav>
 <p class="foot small"><span>Prepared by Dr Liz London</span><span>Issue 01</span></p>
 </main>
 <script src="export.js"></script>
+<script src="look.js"></script>
 <script src="guide.js"></script>
 </body>
 </html>

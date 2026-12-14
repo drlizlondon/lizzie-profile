@@ -103,11 +103,19 @@ body[data-look=a] .mast{display:flex;justify-content:space-between;font-size:11p
 <div class="row"><button class="btn alt" id="new" type="button">Start a new draft</button></div>
 <div id="drafts"></div>
 
+<h2>Keep a copy</h2>
+<p class="small">Saves everything on this phone into one file you can keep, and puts it back later.</p>
+<div class="row"><button class="btn alt" id="backup" type="button">Back up my drafts</button>
+<label class="btn alt" id="restore-l" for="restore" style="display:inline-flex;align-items:center">Restore from a backup</label>
+<input id="restore" type="file" accept="application/json,.json" style="position:absolute;width:1px;height:1px;opacity:0" aria-label="Restore from a backup"></div>
+<p class="small" id="backup-msg" role="status"></p>
+
 <p class="nav"><a href="index.html">All three looks</a><a href="version-a.html">Sample guide</a></p>
 <p class="small">Prepared by Dr Liz London</p>
 </main>
 <script src="topics.js"></script>
 <script src="export.js"></script>
+<script src="backup.js"></script>
 <script src="studio.js"></script>
 </body>
 </html>

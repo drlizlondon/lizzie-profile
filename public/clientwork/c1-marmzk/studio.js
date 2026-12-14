@@ -30,7 +30,7 @@
     if (raw) S = Object.assign(S, JSON.parse(raw));
   } catch { canSave = false; }
   var q = new URLSearchParams(window.location.search).get('look');
-  if (q && /^[abc]$/.test(q)) S.look = q;
+  if (q && /^[abc]$/.test(q) && !S.picked) S.look = q;
   if (!canSave) document.getElementById('save-notice').hidden = false;
   function save() {
     if (!canSave) return;
@@ -75,7 +75,7 @@
   function renderLooks() {
     document.body.setAttribute('data-look', S.look);
     var box = $('looks'); box.textContent = '';
-    [['a', 'A Editorial'], ['b', 'B Bold'], ['c', 'C Soft']].forEach(function (p) {
+    [['a', 'Editorial'], ['b', 'Bold'], ['c', 'Soft']].forEach(function (p) {
       var b = el('button', null, p[1]); b.type = 'button';
       b.setAttribute('aria-pressed', S.look === p[0] ? 'true' : 'false');
       b.addEventListener('click', function () { S.look = p[0]; save(); renderLooks(); });
@@ -273,6 +273,32 @@
       [['skip', 'What I would skip'], ['takeaway', 'One-line takeaway']].forEach(function (p) { if (f(p[0])) o.parts.push({ h: p[1], p: f(p[0]) }); });
     }
     window.LP23Export.download(window.LP23Export.slug(o.title) + '.html', 'text/html', window.LP23Export.build(o));
+  });
+
+  /* backup and restore */
+  function msg(t) { $('backup-msg').textContent = t; }
+  $('backup').addEventListener('click', function () {
+    var data = window.LP23Backup.build(S, window.LP23Backup.collect(canSave ? window.localStorage : { getItem: function () { return null; } }));
+    window.LP23Export.download(window.LP23Backup.fileName(new Date()), 'application/json', JSON.stringify(data, null, 1) + '\n');
+    msg('Saved a backup file to your downloads.');
+  });
+  $('restore').addEventListener('change', function () {
+    var file = $('restore').files && $('restore').files[0];
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var r = window.LP23Backup.parse(String(fr.result), TOPICS.length);
+      $('restore').value = '';
+      if (r.error) { msg(r.error); return; }
+      if (!window.confirm('Replace what is on this phone now with the backup? This cannot be undone.')) { msg('Nothing was changed.'); return; }
+      if (!canSave || !window.LP23Backup.apply(r.data, window.localStorage)) { msg('This device cannot save, so nothing was restored.'); return; }
+      S = Object.assign({ look: 'a', plan: {}, drafts: [], cur: null }, JSON.parse(window.localStorage.getItem(KEY)));
+      cur = blank('post');
+      renderAll();
+      msg('Restored ' + S.drafts.length + ' draft' + (S.drafts.length === 1 ? '' : 's') + '.');
+    };
+    fr.onerror = function () { $('restore').value = ''; msg('That file could not be read. Nothing was changed.'); };
+    fr.readAsText(file);
   });
   /* drafts */
   function renderDrafts() {

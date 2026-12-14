@@ -84,3 +84,96 @@ test('G6: pages carry no sample answers or advice (placeholders are questions)',
   for (const m of s.matchAll(/'(?:text|area)', '([^']+)'/g)) assert.match(m[1], /[?.]$/);
   assert.ok(!/placeholder\s*=\s*'[^']*\b(should|always|never)\b/i.test(s));
 });
+
+function fakeStorage(init = {}, { blocked = false } = {}) {
+  const m = { ...init };
+  return {
+    getItem: (k) => { if (blocked) throw new Error('blocked'); return k in m ? m[k] : null; },
+    setItem: (k, v) => { if (blocked) throw new Error('blocked'); m[k] = String(v); },
+    removeItem: (k) => { delete m[k]; },
+    dump: () => ({ ...m }),
+    clear: () => { for (const k of Object.keys(m)) delete m[k]; },
+  };
+}
+
+test('My look: saves in the studio key, keeps drafts, and says the line to send', () => {
+  const L = load('look.js').LP23Look;
+  const st = fakeStorage({ 'lp23-studio': JSON.stringify({ look: 'a', drafts: [{ id: 'd1' }], plan: { '0-post': true } }) });
+  assert.equal(L.picked(st), null);
+  assert.equal(L.pick('b', st), true);
+  const saved = JSON.parse(st.getItem('lp23-studio'));
+  assert.equal(saved.look, 'b');
+  assert.equal(saved.picked, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(saved.drafts)), [{ id: 'd1' }]);
+  assert.equal(L.picked(st), 'b');
+  assert.equal(L.line('a'), 'I picked Editorial');
+  assert.equal(L.line('b'), 'I picked Bold');
+  assert.equal(L.line('c'), 'I picked Soft');
+  assert.equal(L.pick('z', st), false);
+  assert.equal(L.pick('a', fakeStorage({}, { blocked: true })), false);
+  assert.equal(L.pick('c', fakeStorage()), true);
+});
+
+test('Studio, index and versions wire the look choice', () => {
+  for (const p of ['version-a.html', 'version-b.html', 'version-c.html']) assert.match(read(p), /id="mine"[^>]*>This is my look</);
+  assert.equal((read('index.html').match(/>This is my look</g) || []).length, 3);
+  assert.match(read('index.html'), /Your content kit\./);
+  assert.match(read('index.html'), /1\. Pick the look you love\. 2\. Add your content, one piece at a time\. Everything saves on this phone\./);
+  for (const p of ['index.html', 'version-a.html', 'version-b.html', 'version-c.html']) assert.ok(!/Version [ABC]/.test(read(p)), p);
+  assert.match(read('studio.js'), /\['a', 'Editorial'\], \['b', 'Bold'\], \['c', 'Soft'\]/);
+});
+
+const SAMPLE_STUDIO = {
+  look: 'c', picked: true, cur: 'd2',
+  plan: { '0-post': true, '2-guide': true },
+  drafts: [
+    { id: 'd1', type: 'post', area: 1, fields: { title: 't', hook: 'h' }, sections: [{ name: '', items: '' }], inList: false },
+    { id: 'd2', type: 'checklist', area: 2, fields: { title: 'x' }, sections: [{ name: 'Bag', items: 'one\ntwo' }], inList: false },
+  ],
+};
+const SAMPLE_GUIDE = { ticks: { 'pram-0': true }, added: { pram: ['hat'] }, notes: 'n' };
+
+test('Backup: round trip (backup, clear, restore) equals the original', () => {
+  const B = load('backup.js').LP23Backup;
+  const st = fakeStorage({ 'lp23-studio': JSON.stringify(SAMPLE_STUDIO), 'lp23-guide-b': JSON.stringify(SAMPLE_GUIDE) });
+  const file = JSON.stringify(B.build(SAMPLE_STUDIO, B.collect(st)));
+  st.clear();
+  const r = B.parse(file, 7);
+  assert.ok(r.data, r.error);
+  assert.equal(B.apply(r.data, st), true);
+  const back = JSON.parse(st.getItem('lp23-studio'));
+  assert.equal(back.look, SAMPLE_STUDIO.look);
+  assert.deepEqual(JSON.parse(JSON.stringify(back.plan)), SAMPLE_STUDIO.plan);
+  assert.deepEqual(JSON.parse(JSON.stringify(back.drafts)), SAMPLE_STUDIO.drafts);
+  assert.deepEqual(JSON.parse(st.getItem('lp23-guide-b')), SAMPLE_GUIDE);
+  assert.equal(st.getItem('lp23-guide-a'), null);
+});
+
+test('Backup: file name uses the local date', () => {
+  const B = load('backup.js').LP23Backup;
+  assert.equal(B.fileName(new Date(2026, 11, 5, 23, 59)), 'content-kit-backup-2026-12-05.json');
+});
+
+test('Backup: malformed files are rejected with a plain message', () => {
+  const B = load('backup.js').LP23Backup;
+  const good = B.build(SAMPLE_STUDIO, {});
+  const clone = () => JSON.parse(JSON.stringify(good));
+  const bad = [];
+  bad.push('not json at all');
+  bad.push('[]');
+  bad.push('null');
+  let o = clone(); o.kind = 'other'; bad.push(JSON.stringify(o));
+  o = clone(); o.look = 'z'; bad.push(JSON.stringify(o));
+  o = clone(); o.drafts = 'x'; bad.push(JSON.stringify(o));
+  o = clone(); o.drafts[0].type = 'novel'; bad.push(JSON.stringify(o));
+  o = clone(); o.drafts[0].area = 99; bad.push(JSON.stringify(o));
+  o = clone(); o.drafts[0].fields.title = 5; bad.push(JSON.stringify(o));
+  o = clone(); o.plan = { x: 'yes' }; bad.push(JSON.stringify(o));
+  o = clone(); o.guides = { q: {} }; bad.push(JSON.stringify(o));
+  for (const t of bad) {
+    const r = B.parse(t, 7);
+    assert.ok(r.error && !r.data, t);
+    assert.match(r.error, /Nothing was changed\./);
+  }
+  assert.ok(B.parse(JSON.stringify(good), 7).data);
+});
