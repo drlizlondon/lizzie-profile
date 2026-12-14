@@ -180,24 +180,42 @@ test('Backup: malformed files are rejected with a plain message', () => {
 
 const fakeMeasure = (t, s) => t.length * s * 0.5;
 
-test('Covers: title wraps to at most 4 lines, shrinks to fit, never leaves the safe area', () => {
+const TITLES = ['x', 'Leaving the house with two under two', 'Leaving the house with two under two and what to pack in the bag today ok', 'word '.repeat(24).trim(), 'A'.repeat(60), 'Supercalifragilisticexpialidocious and more'];
+
+test('Covers: 4 styles x 2 sizes x 2 pictures x 6 titles keep title within 3 lines and everything inside the safe area', () => {
   const C = load('covers.js').LP23Covers;
-  const titles = ['Out', 'Leaving the house with two under two', 'A'.repeat(60), 'word '.repeat(80), 'Supercalifragilisticexpialidocious and more', 'x'];
-  for (const kind of ['post', 'story']) {
+  assert.deepEqual(JSON.parse(JSON.stringify(C.STYLE_ORDER)), ['a', 'b', 'c', 'd']);
+  let n = 0;
+  for (const look of C.STYLE_ORDER) for (const kind of ['post', 'story']) {
     const Z = C.SIZES[kind];
-    for (const t of titles) {
-      for (const sub of ['', "what's inside", 'long subtitle '.repeat(20)]) {
-        const P = C.plan(kind, { title: t, subtitle: sub, handle: '@a' }, fakeMeasure);
-        assert.ok(P.title.lines.length >= 1 && P.title.lines.length <= 4, `${kind} ${t.slice(0, 10)} lines`);
-        for (const l of P.title.lines) assert.ok(fakeMeasure(l, P.title.size) <= Z.w - 2 * Z.side, 'width');
-        for (const l of P.sub.lines) assert.ok(fakeMeasure(l, P.sub.size) <= Z.w - 2 * Z.side, 'sub width');
-        assert.ok(P.titleY >= Z.top, 'title top');
-        const subBottom = P.sub.lines.length ? P.subY + P.sub.height : P.titleY + P.title.height;
-        assert.ok(subBottom <= Z.bottom + 1e-6, `${kind} bottom ${subBottom}`);
-        assert.ok(P.labelY >= Z.top && P.handleY <= Z.bottom);
+    for (const t of TITLES) for (const photo of [false, true]) for (const sub of ['', 'long subtitle '.repeat(20)]) for (const extras of [false, true]) {
+      const P = C.plan(kind, { title: t, subtitle: sub, handle: extras ? '@a' : '', photo, script: look === 'd', center: look === 'd',
+        badge: extras ? 'By a mum of two under two' : '', chip: extras ? 'Tick it off on your phone' : '' }, fakeMeasure, fakeMeasure, fakeMeasure, fakeMeasure);
+      n++;
+      const tag = `${look} ${kind} ${t.slice(0, 12)} photo=${photo}`;
+      assert.ok(P.title.lines.length >= 1 && P.title.lines.length <= 3, tag + ' lines ' + P.title.lines.length);
+      assert.ok(C.MAX_TITLE_LINES === 3);
+      P.title.lines.forEach((l, i) => assert.ok(fakeMeasure(l, P.title.sizes[i]) <= Z.w - 2 * Z.side + 1e-6, tag + ' width'));
+      P.sub.lines.forEach((l) => assert.ok(fakeMeasure(l, P.sub.size) <= Z.w - 2 * Z.side, tag + ' sub width'));
+      assert.ok(P.titleY >= Z.top, tag + ' title top');
+      const bottom = P.titleY + P.title.height + (P.sub.lines.length ? P.sub.height + 40 : 0);
+      assert.ok(bottom <= P.titleZoneBottom + 1e-6, `${tag} bottom ${bottom} > ${P.titleZoneBottom}`);
+      assert.ok(P.titleZoneBottom <= Z.bottom);
+      assert.ok(P.labelY >= Z.top && P.handleY <= Z.bottom);
+      if (P.chip) {
+        assert.ok(P.chip.x >= Z.side && P.chip.x + P.chip.w <= Z.w - Z.side, tag + ' chip x');
+        assert.ok(P.chip.y >= Z.top && P.chip.y + P.chip.h <= Z.bottom, tag + ' chip y');
       }
+      if (P.badge) {
+        assert.ok(P.badge.cx - P.badge.r >= Z.side && P.badge.cx + P.badge.r <= Z.w - Z.side, tag + ' badge x');
+        assert.ok(P.badge.cy - P.badge.r >= Z.top && P.badge.cy + P.badge.r <= Z.bottom, tag + ' badge y');
+        assert.ok(P.badge.text.lines.length <= 4);
+      }
+      assert.equal(!!P.phone, !photo);
+      if (P.phone) assert.ok(P.phone.y >= P.titleZoneBottom);
     }
   }
+  assert.equal(n, 4 * 2 * 6 * 2 * 2 * 2);
   assert.equal(C.SIZES.story.top, 260);
   assert.equal(C.SIZES.story.bottom, 1660);
   assert.equal(C.SIZES.story.side, 64);
@@ -207,6 +225,45 @@ test('Covers: title wraps to at most 4 lines, shrinks to fit, never leaves the s
   assert.deepEqual(JSON.parse(JSON.stringify(C.layout({ text: '   ', maxW: 900, maxH: 500, maxSize: 150, minSize: 40, measure: fakeMeasure }))).lines, []);
   const tr = C.layout({ text: 'word '.repeat(200), maxW: 952, maxH: 800, maxSize: 150, minSize: 40, measure: fakeMeasure });
   assert.equal(tr.truncated, true);
+});
+
+// An average serif is about 0.46 em per character; the real fonts are measured in the browser check.
+const serifMeasure = (t, s) => t.length * s * 0.46;
+
+test('Covers: the sample title stays readable at 200 px wide (cap height at least 14 px)', () => {
+  const C = load('covers.js').LP23Covers;
+  for (const look of C.STYLE_ORDER) for (const kind of ['post', 'story']) for (const photo of [false, true]) {
+    const P = C.plan(kind, { title: 'Leaving the house with two under two', photo, script: look === 'd', center: look === 'd' }, serifMeasure, serifMeasure, serifMeasure, serifMeasure);
+    const cap = P.title.size * 0.7 * (200 / C.SIZES[kind].w);
+    assert.ok(cap >= 14, `${look} ${kind} photo=${photo} size ${P.title.size} cap ${cap.toFixed(1)}`);
+  }
+});
+
+test('Covers: badge and chip default to none; "{n} items" uses the real count', () => {
+  const C = load('covers.js').LP23Covers;
+  const ch = C.badgeChoices(7, true).map((x) => x.t);
+  assert.equal(C.badgeChoices(7, true)[0].v, '');
+  assert.ok(ch.includes('7 items to tick'));
+  assert.ok(C.badgeChoices(1, true).map((x) => x.t).includes('1 item to tick'));
+  assert.ok(C.badgeChoices(5, false).map((x) => x.t).includes('5 steps'));
+  assert.ok(!C.badgeChoices(0, true).some((x) => /item|step/.test(x.t)), 'no count option for an empty list');
+  assert.ok(C.badgeChoices(3, true).map((x) => x.t).includes('By a mum of two under two'));
+  const P = C.plan('post', { title: 'Hello there', photo: false }, fakeMeasure);
+  assert.equal(P.badge, null);
+  assert.equal(P.chip, null);
+  assert.equal(P.handle, '');
+  const src = read('covers.js');
+  assert.match(src, /\[\{ v: '', t: 'None' \}\]\.concat\(CHIP_OPTIONS/);
+  assert.match(src, /var out = \[\{ v: '', t: 'None' \}\]/);
+});
+
+test('G6: cover code never touches the network; a photo is read on the device only', () => {
+  const src = read('covers.js');
+  assert.ok(!/fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|https?:\/\//i.test(src));
+  assert.ok(/createImageBitmap/.test(src) && /FileReader/.test(src));
+  assert.equal((src.match(/\.src\s*=/g) || []).length, 1);
+  assert.ok(src.includes('im.src = String(fr.result)'));
+  assert.ok(!/localStorage|sessionStorage/.test(src));
 });
 
 test('Covers: blank title disables Make covers; nothing is pre-filled', () => {

@@ -261,9 +261,22 @@
     var p = allPosts(); if (!p.length) return;
     window.LP23Export.download('my-threads-posts.txt', 'text/plain', p.join('\n\n----------\n\n') + '\n');
   });
+  /* Her real list for the cover: items from the draft, tick states read live from the preview. */
+  function coverItems() {
+    var items = [], ticks = [];
+    if (cur.type === 'checklist') {
+      cur.sections.forEach(function (s) { lines(s.items).forEach(function (x) { items.push({ t: x, done: false }); }); });
+      Array.prototype.forEach.call($('preview').querySelectorAll('input[type=checkbox]'), function (c, i) { ticks[i] = c.checked; });
+      var done = 0;
+      items.forEach(function (it, i) { it.done = !!ticks[i]; if (it.done) done++; });
+      return { items: items, total: items.length, done: done, progress: true };
+    }
+    lines(f('steps')).forEach(function (x) { items.push({ t: x, done: false }); });
+    return { items: items, total: items.length, done: 0, progress: false };
+  }
   $('covers').addEventListener('click', function () {
     if (!f('title')) return;
-    window.LP23Covers.panel($('covers-slot'), { title: f('title'), label: TEMPLATES[cur.type].name, look: S.look });
+    window.LP23Covers.panel($('covers-slot'), { title: f('title'), label: TEMPLATES[cur.type].name, look: S.look, getItems: coverItems });
     $('covers-slot').scrollIntoView({ block: 'nearest' });
   });
   $('print').addEventListener('click', function () { window.print(); });
