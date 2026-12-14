@@ -65,7 +65,7 @@ body[data-look=a] .preview h3{font-weight:400;font-style:italic;font-size:22px}
 body[data-look=a] .draft{border-bottom:1px solid #e3dccb}
 .mast{display:none}
 body[data-look=a] .mast{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid #141210;padding-bottom:10px}
-@media print{body>.wrap>*:not(.preview):not(.nhs){display:none}.wrap{padding:0}body{background:#fff;color:#000}.preview .row,.counter{display:none}.card{border:0;box-shadow:none}.pitem input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:2px solid #000;border-radius:0}}
+@media print{#covers-slot{display:none}body>.wrap>*:not(.preview):not(.nhs){display:none}.wrap{padding:0}body{background:#fff;color:#000}.preview .row,.counter{display:none}.card{border:0;box-shadow:none}.pitem input{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:2px solid #000;border-radius:0}}
 .sec{border:2px solid var(--line);border-radius:var(--r);padding:10px;margin-top:10px}
 </style>
 </head>
@@ -95,8 +95,9 @@ body[data-look=a] .mast{display:flex;justify-content:space-between;font-size:11p
 <div class="card preview" aria-live="polite">
 <div id="preview"></div>
 <p class="counter" id="counter" hidden></p>
-<div class="row"><button class="btn" id="copy" type="button">Copy</button><button class="btn alt" id="dl" type="button">Download</button><button class="btn alt" id="print" type="button">Print / Save as PDF</button><button class="btn alt" id="dlposts" type="button">Download all my posts</button><span id="copied" class="small" role="status"></span></div>
+<div class="row"><button class="btn" id="copy" type="button">Copy</button><button class="btn alt" id="dl" type="button">Download</button><button class="btn alt" id="print" type="button">Print / Save as PDF</button><button class="btn alt" id="covers" type="button">Make covers</button><button class="btn alt" id="dlposts" type="button">Download all my posts</button><span id="copied" class="small" role="status"></span></div>
 </div>
+<div id="covers-slot"></div>
 <p class="nhs">For safe sleep and feeding guidance, see the NHS: <a href="https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/" rel="noopener noreferrer">safe sleep</a> and <a href="https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/" rel="noopener noreferrer">feeding</a>.</p>
 
 <h2>My drafts</h2>
@@ -116,6 +117,7 @@ body[data-look=a] .mast{display:flex;justify-content:space-between;font-size:11p
 <script src="topics.js"></script>
 <script src="export.js"></script>
 <script src="backup.js"></script>
+<script src="covers.js"></script>
 <script src="studio.js"></script>
 </body>
 </html>

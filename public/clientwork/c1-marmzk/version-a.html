@@ -46,6 +46,7 @@ label.lab{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5d5
 .foot{margin-top:34px;border-top:1px solid #141210;padding-top:10px;display:flex;justify-content:space-between}
 #save-notice{padding:12px 0;margin:12px 0;border-top:1px solid #6b1f2a;border-bottom:1px solid #6b1f2a;color:#6b1f2a}
 @media print{.nav,.add,.rm,textarea,label.lab,#save-notice,.frame{display:none}body{background:#fff}.item input{border-color:#000;background:#fff}.item input:checked{background:#fff}}
+@media print{#covers-slot,#mylook-slot{display:none}}
 </style>
 </head>
 <body>
@@ -115,13 +116,15 @@ label.lab{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5d5
 <label class="lab" for="notes">Anything to remember</label>
 <textarea id="notes" placeholder="What would you tell a friend?"></textarea>
 </section>
-<div class="nav"><button type="button" id="dl" class="line">Download</button><button type="button" id="print" class="line">Print / Save as PDF</button><button type="button" id="mine" class="line">This is my look</button></div>
+<div class="nav"><button type="button" id="dl" class="line">Download</button><button type="button" id="print" class="line">Print / Save as PDF</button><button type="button" id="mine" class="line">This is my look</button><button type="button" id="covers" class="line">Make covers</button></div>
 <div id="mylook-slot"></div>
+<div id="covers-slot"></div>
 <nav class="nav"><a href="index.html">All three looks</a><a href="studio.html?look=a">Add your content</a></nav>
 <p class="foot small"><span>Prepared by Dr Liz London</span><span>Issue 01</span></p>
 </main>
 <script src="export.js"></script>
 <script src="look.js"></script>
+<script src="covers.js"></script>
 <script src="guide.js"></script>
 </body>
 </html>

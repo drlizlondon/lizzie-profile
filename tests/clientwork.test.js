@@ -177,3 +177,43 @@ test('Backup: malformed files are rejected with a plain message', () => {
   }
   assert.ok(B.parse(JSON.stringify(good), 7).data);
 });
+
+const fakeMeasure = (t, s) => t.length * s * 0.5;
+
+test('Covers: title wraps to at most 4 lines, shrinks to fit, never leaves the safe area', () => {
+  const C = load('covers.js').LP23Covers;
+  const titles = ['Out', 'Leaving the house with two under two', 'A'.repeat(60), 'word '.repeat(80), 'Supercalifragilisticexpialidocious and more', 'x'];
+  for (const kind of ['post', 'story']) {
+    const Z = C.SIZES[kind];
+    for (const t of titles) {
+      for (const sub of ['', "what's inside", 'long subtitle '.repeat(20)]) {
+        const P = C.plan(kind, { title: t, subtitle: sub, handle: '@a' }, fakeMeasure);
+        assert.ok(P.title.lines.length >= 1 && P.title.lines.length <= 4, `${kind} ${t.slice(0, 10)} lines`);
+        for (const l of P.title.lines) assert.ok(fakeMeasure(l, P.title.size) <= Z.w - 2 * Z.side, 'width');
+        for (const l of P.sub.lines) assert.ok(fakeMeasure(l, P.sub.size) <= Z.w - 2 * Z.side, 'sub width');
+        assert.ok(P.titleY >= Z.top, 'title top');
+        const subBottom = P.sub.lines.length ? P.subY + P.sub.height : P.titleY + P.title.height;
+        assert.ok(subBottom <= Z.bottom + 1e-6, `${kind} bottom ${subBottom}`);
+        assert.ok(P.labelY >= Z.top && P.handleY <= Z.bottom);
+      }
+    }
+  }
+  assert.equal(C.SIZES.story.top, 260);
+  assert.equal(C.SIZES.story.bottom, 1660);
+  assert.equal(C.SIZES.story.side, 64);
+  const small = C.layout({ text: 'Hi', maxW: 900, maxH: 500, maxSize: 150, minSize: 40, measure: fakeMeasure });
+  const big = C.layout({ text: 'Leaving the house with two under two', maxW: 952, maxH: 500, maxSize: 150, minSize: 40, measure: fakeMeasure });
+  assert.ok(big.size < small.size, 'long titles shrink');
+  assert.deepEqual(JSON.parse(JSON.stringify(C.layout({ text: '   ', maxW: 900, maxH: 500, maxSize: 150, minSize: 40, measure: fakeMeasure }))).lines, []);
+  const tr = C.layout({ text: 'word '.repeat(200), maxW: 952, maxH: 800, maxSize: 150, minSize: 40, measure: fakeMeasure });
+  assert.equal(tr.truncated, true);
+});
+
+test('Covers: blank title disables Make covers; nothing is pre-filled', () => {
+  const s = read('studio.js');
+  assert.match(s, /\$\('covers'\)\.disabled = !f\('title'\)/);
+  const c = read('covers.js');
+  assert.match(c, /i\.value = ''/);
+  assert.ok(!/Dr Liz|drlizlondon/i.test(c));
+  assert.match(c, /e\.g\. what's inside/);
+});

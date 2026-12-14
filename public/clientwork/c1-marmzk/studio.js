@@ -74,6 +74,7 @@
   /* look switch */
   function renderLooks() {
     document.body.setAttribute('data-look', S.look);
+    if ($('covers-slot')) $('covers-slot').textContent = '';
     var box = $('looks'); box.textContent = '';
     [['a', 'Editorial'], ['b', 'Bold'], ['c', 'Soft']].forEach(function (p) {
       var b = el('button', null, p[1]); b.type = 'button';
@@ -225,6 +226,8 @@
     cp.disabled = !txt || over;
     $('dl').hidden = cur.type === 'post'; $('print').hidden = cur.type === 'post';
     $('dl').disabled = !txt; $('print').disabled = !txt;
+    $('covers').hidden = cur.type === 'post'; $('covers').disabled = !f('title');
+    $('covers-slot').textContent = '';
     $('dlposts').hidden = cur.type !== 'post';
     $('dlposts').disabled = !allPosts().length;
     $('copied').textContent = '';
@@ -257,6 +260,11 @@
   $('dlposts').addEventListener('click', function () {
     var p = allPosts(); if (!p.length) return;
     window.LP23Export.download('my-threads-posts.txt', 'text/plain', p.join('\n\n----------\n\n') + '\n');
+  });
+  $('covers').addEventListener('click', function () {
+    if (!f('title')) return;
+    window.LP23Covers.panel($('covers-slot'), { title: f('title'), label: TEMPLATES[cur.type].name, look: S.look });
+    $('covers-slot').scrollIntoView({ block: 'nearest' });
   });
   $('print').addEventListener('click', function () { window.print(); });
   $('dl').addEventListener('click', function () {

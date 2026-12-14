@@ -98,6 +98,10 @@
   var dl = document.getElementById('dl'), pr = document.getElementById('print');
   var mine = document.getElementById('mine');
   if (mine) mine.addEventListener('click', function () { window.LP23Look.choose(root.getAttribute('data-guide'), document.getElementById('mylook-slot')); });
+  var cv = document.getElementById('covers');
+  if (cv) cv.addEventListener('click', function () {
+    window.LP23Covers.panel(document.getElementById('covers-slot'), { title: root.querySelector('h1').textContent.replace(/\u00a0/g, ' ').trim(), label: 'Guide', look: root.getAttribute('data-guide') });
+  });
   if (pr) pr.addEventListener('click', function () { window.print(); });
   if (dl) dl.addEventListener('click', function () {
     var secs = [];

@@ -46,6 +46,7 @@ form.add input,textarea{border:3px solid #111;background:#fff;border-radius:0}
 form.add button{background:#111;color:#fff;border:0;border-radius:0;font-weight:800;text-transform:uppercase}
 .nav a{background:#111;color:#fff;font-weight:800;text-transform:uppercase}
 #save-notice{background:#ffd23f;border:3px solid #111;font-weight:700}
+@media print{#covers-slot,#mylook-slot{display:none}}
 </style>
 </head>
 <body>
@@ -102,13 +103,15 @@ form.add button{background:#111;color:#fff;border:0;border-radius:0;font-weight:
 <label class="small" for="notes">Anything to remember</label>
 <textarea id="notes" placeholder="What would you tell a friend?"></textarea>
 </section>
-<div class="nav"><button type="button" id="dl" class="dlb">Download</button><button type="button" id="print" class="dlb">Print / Save as PDF</button><button type="button" id="mine" class="dlb">This is my look</button></div>
+<div class="nav"><button type="button" id="dl" class="dlb">Download</button><button type="button" id="print" class="dlb">Print / Save as PDF</button><button type="button" id="mine" class="dlb">This is my look</button><button type="button" id="covers" class="dlb">Make covers</button></div>
 <div id="mylook-slot"></div>
+<div id="covers-slot"></div>
 <nav class="nav"><a href="index.html">All three looks</a><a href="studio.html?look=b">Add your content</a></nav>
 <p class="small">Prepared by Dr Liz London</p>
 </main>
 <script src="export.js"></script>
 <script src="look.js"></script>
+<script src="covers.js"></script>
 <script src="guide.js"></script>
 </body>
 </html>
